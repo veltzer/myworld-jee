@@ -21,10 +21,10 @@ public class Console implements IProgressEventProcessor {
 	protected String prompt;
 	protected Commands cmds;
 	protected TIntHashSet printedKeySet;
-	protected boolean in_cmd;
+	protected boolean inCmd;
 	protected History history;
 	protected StringBuilder cmd;
-	protected int hist_index;
+	protected int histIndex;
 	protected boolean waiting;
 
 	StringBuilder sb;
@@ -35,10 +35,10 @@ public class Console implements IProgressEventProcessor {
 		prompt="cmd> ";
 		print(prompt);
 		cmds=new Commands();
-		in_cmd=true;
+		inCmd=true;
 		history=new History();
 		cmd=new StringBuilder(100);
-		hist_index=-1;
+		histIndex=-1;
 
 		printedKeySet=new TIntHashSet();
 		for(int i='0';i<='9';i++) {
@@ -99,10 +99,10 @@ public class Console implements IProgressEventProcessor {
 	protected void downOneLine() {
 	}
 	protected void editCmd() {
-		if(!in_cmd) {
+		if(!inCmd) {
 			cmd.setLength(0);
-			cmd.append(history.get(hist_index));
-			in_cmd=true;
+			cmd.append(history.get(histIndex));
+			inCmd=true;
 		}
 	}
 	// A command that fails is reported at the prompt; the console goes on.
@@ -118,7 +118,7 @@ public class Console implements IProgressEventProcessor {
 				show("\n\r");
 				String[] args;
 				String line;
-				if(in_cmd) {
+				if(inCmd) {
 					if(cmd.length()==0) {
 						append(prompt);
 						continue;
@@ -126,7 +126,7 @@ public class Console implements IProgressEventProcessor {
 					line=cmd.toString();
 					history.add(cmd.toString());
 				} else {
-					line=history.get(hist_index);
+					line=history.get(histIndex);
 				}
 				args=line.split("\\s");
 				// this will not throw an exception (functions
@@ -134,7 +134,7 @@ public class Console implements IProgressEventProcessor {
 				try {
 					cmds.execute(new Progress(this),args,line);
 					// we are now waiting for the thread to die...
-					Ncurses.getInstance().hide_cursor();
+					Ncurses.getInstance().hideCursor();
 					waiting=true;
 				}
 				catch (Exception ex) {
@@ -262,7 +262,7 @@ public class Console implements IProgressEventProcessor {
 		}
 		if(pe.getType()==ProgressEvent.Type.FINI) {
 			show("finished task ["+pe.getMessage()+"]\n"+prompt);
-			Ncurses.getInstance().show_cursor();
+			Ncurses.getInstance().showCursor();
 			waiting=false;
 			cmd.setLength(0);
 		}

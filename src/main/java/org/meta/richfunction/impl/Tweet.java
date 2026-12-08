@@ -86,11 +86,11 @@ public class Tweet extends RichFunction {
 					} else {
 						accessToken = requestToken.getAccessToken();
 					}
-				} catch (TwitterException te) {
-					if (401 == te.getStatusCode()) {
+				} catch (TwitterException ex) {
+					if (401 == ex.getStatusCode()) {
 						System.out.println("Unable to get the access token.");
 					} else {
-						te.printStackTrace();
+						ex.printStackTrace();
 					}
 				}
 			}

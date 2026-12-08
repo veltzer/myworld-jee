@@ -164,9 +164,9 @@ public class PlayAudio
 	 *	If true, some messages are dumped to the console
 	 *	during operation.	
 	 */
-	private static boolean	DEBUG = false;
+	private static boolean	debug = false;
 
-	private static int	DEFAULT_EXTERNAL_BUFFER_SIZE = 128000;
+	private static final int	DEFAULT_EXTERNAL_BUFFER_SIZE = 128000;
 
 
 
@@ -246,7 +246,7 @@ public class PlayAudio
 
 			case 'M':
 				strMixerName = g.getOptarg();
-				if (DEBUG) out("AudioPlayer.main(): mixer name: " + strMixerName);
+				if (debug) out("AudioPlayer.main(): mixer name: " + strMixerName);
 				break;
 
 			case 'e':
@@ -281,7 +281,7 @@ public class PlayAudio
 				break;
 
 			case 'D':
-				DEBUG = true;
+				debug = true;
 				break;
 
 			case '?':
@@ -343,7 +343,7 @@ public class PlayAudio
 			}
 		}
 	
-		if (DEBUG) out("AudioPlayer.main(): primary AIS: " + audioInputStream);
+		if (debug) out("AudioPlayer.main(): primary AIS: " + audioInputStream);
 
 		/*
 		 *	From the AudioInputStream, i.e. from the sound file,
@@ -357,7 +357,7 @@ public class PlayAudio
 		 *	for this audio stream.
 		 */
 		AudioFormat	audioFormat = audioInputStream.getFormat();
-		if (DEBUG) out("AudioPlayer.main(): primary format: " + audioFormat);
+		if (debug) out("AudioPlayer.main(): primary format: " + audioFormat);
 		DataLine.Info	info = new DataLine.Info(SourceDataLine.class,
 							 audioFormat, nInternalBufferSize);
 		boolean	bIsSupportedDirectly = AudioSystem.isLineSupported(info);
@@ -372,15 +372,15 @@ public class PlayAudio
 				sourceFormat.getChannels() * (nSampleSizeInBits / 8),
 				sourceFormat.getSampleRate(),
 				bBigEndian);
-			if (DEBUG)
+			if (debug)
 			{
 				out("AudioPlayer.main(): source format: " + sourceFormat);
 				out("AudioPlayer.main(): target format: " + targetFormat);
 			}
 			audioInputStream = AudioSystem.getAudioInputStream(targetFormat, audioInputStream);
 			audioFormat = audioInputStream.getFormat();
-			if (DEBUG) out("AudioPlayer.main(): converted AIS: " + audioInputStream);
-			if (DEBUG) out("AudioPlayer.main(): converted format: " + audioFormat);
+			if (debug) out("AudioPlayer.main(): converted AIS: " + audioInputStream);
+			if (debug) out("AudioPlayer.main(): converted format: " + audioFormat);
 		}
 
 		SourceDataLine	line = getSourceDataLine(strMixerName, audioFormat, nInternalBufferSize);
@@ -389,8 +389,8 @@ public class PlayAudio
 			out("AudioPlayer: cannot get SourceDataLine for format " + audioFormat);
 			System.exit(1);
 		}
-		if (DEBUG) out("AudioPlayer.main(): line: " + line);
-		if (DEBUG) out("AudioPlayer.main(): line format: " + line.getFormat());
+		if (debug) out("AudioPlayer.main(): line: " + line);
+		if (debug) out("AudioPlayer.main(): line format: " + line.getFormat());
 
 
 		/*
@@ -413,7 +413,7 @@ public class PlayAudio
 		 */
 		int	nBytesRead = 0;
 		byte[]	abData = new byte[nExternalBufferSize];
-		if (DEBUG) out("AudioPlayer.main(): starting main loop");
+		if (debug) out("AudioPlayer.main(): starting main loop");
 		while (nBytesRead != -1)
 		{
 			try
@@ -424,15 +424,15 @@ public class PlayAudio
 			{
 				e.printStackTrace();
 			}
-			if (DEBUG) out("AudioPlayer.main(): read from AudioInputStream (bytes): " + nBytesRead);
+			if (debug) out("AudioPlayer.main(): read from AudioInputStream (bytes): " + nBytesRead);
 			if (nBytesRead >= 0)
 			{
 				int	nBytesWritten = line.write(abData, 0, nBytesRead);
-				if (DEBUG) out("AudioPlayer.main(): written to SourceDataLine (bytes): " + nBytesWritten);
+				if (debug) out("AudioPlayer.main(): written to SourceDataLine (bytes): " + nBytesWritten);
 			}
 		}
 
-		if (DEBUG) out("AudioPlayer.main(): finished main loop");
+		if (debug) out("AudioPlayer.main(): finished main loop");
 
 		/*
 		 *	Wait until all data is played.
@@ -443,13 +443,13 @@ public class PlayAudio
 		 *	Thanks to Margie Fitch for bringing me on the right
 		 *	path to this solution.
 		 */
-		if (DEBUG) out("AudioPlayer.main(): before drain");
+		if (debug) out("AudioPlayer.main(): before drain");
 		line.drain();
 
 		/*
 		 *	All data are played. We can close the shop.
 		 */
-		if (DEBUG) out("AudioPlayer.main(): before close");
+		if (debug) out("AudioPlayer.main(): before close");
 		line.close();
 
 // 		/*
@@ -458,7 +458,7 @@ public class PlayAudio
 // 		 *	So we have to exit ourselves.
 //		 *	This bug has been fixed for the Sun JDK1.5.0.
 // 		 */
-// 		if (DEBUG)
+// 		if (debug)
 // 		{
 // 			out("AudioPlayer.main(): before exit");
 // 		}
@@ -520,11 +520,11 @@ public class PlayAudio
 		}
 		catch (LineUnavailableException e)
 		{
-			if (DEBUG) e.printStackTrace();
+			if (debug) e.printStackTrace();
 		}
 		catch (IllegalArgumentException | SecurityException e)
 		{
-			if (DEBUG) e.printStackTrace();
+			if (debug) e.printStackTrace();
 		}
 		return line;
 	}

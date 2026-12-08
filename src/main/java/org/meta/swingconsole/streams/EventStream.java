@@ -48,7 +48,7 @@ public class EventStream extends PrintStream {
 	/**
 	 * Return the original standrad output and error
 	 */
-	public void Release() {
+	public void release() {
 		System.setOut(saveOut);
 		System.setErr(saveErr);
 	}

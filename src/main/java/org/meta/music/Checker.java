@@ -136,8 +136,8 @@ public class Checker extends DirectoryWalker {
 			IssueHandler.getInstance().add(new DotInName(file,depth));
 		}
 	}
-	public void printStats(File stats_file) {
-		PrintStream s=Utils.openPrintStream(stats_file);
+	public void printStats(File statsFile) {
+		PrintStream s=Utils.openPrintStream(statsFile);
 		s.println("number of artists "+artists);
 		s.println("number of albums "+albums);
 		s.println("number of tracks "+tracks);

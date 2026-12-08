@@ -82,9 +82,9 @@ public final class Readline {
 
 		int index = 0;
 		while (xpos + length - index > width) {
-			int cur_len = width - xpos;
-			print(sb, index, index + cur_len);
-			index += cur_len;
+			int curLen = width - xpos;
+			print(sb, index, index + curLen);
+			index += curLen;
 			xpos = 0;
 			ypos++;
 		}

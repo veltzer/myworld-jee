@@ -7,15 +7,15 @@ import java.util.*;
  * @author Mark Veltzer
  */
 public abstract class ConsoleCommand {
-	static File s_showFile;
+	static File showFile;
 	private static final File DEF_FILE=new File(System.getProperty("user.home") + File.separator + "temp-sim.xml");
 	/**
 	 *
 	 */
-	protected JConsole m_sim;
-	private String m_help;
-	private String m_name;
-	private String m_shortDescription;
+	protected JConsole sim;
+	private String help;
+	private String name;
+	private String shortDescription;
 
 	/** Creates new ConsoleCommand
 	 * @param commandName
@@ -23,9 +23,9 @@ public abstract class ConsoleCommand {
 	 * @param commandHelp
 	 */
 	public ConsoleCommand(String commandName, String shortDesc, String commandHelp) {
-		m_name=commandName;
-		m_shortDescription=shortDesc;
-		m_help=commandHelp;
+		name=commandName;
+		shortDescription=shortDesc;
+		help=commandHelp;
 	}
 	/**
 	 *
@@ -60,7 +60,7 @@ public abstract class ConsoleCommand {
 			out.close();
 			Console.out.flush();
 			in.close();
-			s_showFile = f;
+			showFile = f;
 		} catch (IOException exp) {
 			System.err.println("FAILED TO WRITE TO OUTPUT FILE " + f.getAbsolutePath());
 			exp.printStackTrace();
@@ -76,7 +76,7 @@ public abstract class ConsoleCommand {
 			return;
 		}
 
-		s_showFile = getFile(fn);
+		showFile = getFile(fn);
 	}
 
 	/**
@@ -88,7 +88,7 @@ public abstract class ConsoleCommand {
 			return;
 		}
 
-		s_showFile = fn;
+		showFile = fn;
 	}
 
 	/**
@@ -96,11 +96,11 @@ public abstract class ConsoleCommand {
 	 * @return
 	 */
 	protected final File getShowFile() {
-		return s_showFile;
+		return showFile;
 	}
 
 	void setConsole(JConsole sim) {
-		m_sim = sim;
+		this.sim = sim;
 	}
 
 	/**
@@ -108,7 +108,7 @@ public abstract class ConsoleCommand {
 	 * @return
 	 */
 	public final String getName() {
-		return m_name;
+		return name;
 	}
 
 	/**
@@ -116,7 +116,7 @@ public abstract class ConsoleCommand {
 	 * @return
 	 */
 	public final String getShortDescription() {
-		return m_shortDescription;
+		return shortDescription;
 	}
 
 	/**
@@ -124,19 +124,19 @@ public abstract class ConsoleCommand {
 	 * @return
 	 */
 	public final String getHelp() {
-		return m_help;
+		return help;
 	}
 
 	/**
 	 * @return a read only list
 	 */
 	protected final List getAllCommandsList() {
-		return m_sim.getAllCommandsList();
+		return sim.getAllCommandsList();
 	}
 
 	/** @return a read-only map. */
 	protected final Map getAllCommandsMap() {
-		return m_sim.getAllCommandsMap();
+		return sim.getAllCommandsMap();
 	}
 
 	/**
@@ -145,7 +145,7 @@ public abstract class ConsoleCommand {
 	 * @return
 	 */
 	protected final ConsoleCommand getCommand(String cmdName) {
-		return m_sim.getCommand(cmdName);
+		return sim.getCommand(cmdName);
 	}
 
 	/**
@@ -153,7 +153,7 @@ public abstract class ConsoleCommand {
 	 * @return
 	 */
 	protected final String readUserInputLine() {
-		return m_sim.getUserInput();
+		return sim.getUserInput();
 	}
 
 	/**
@@ -222,7 +222,7 @@ public abstract class ConsoleCommand {
 	 * @return
 	 */
 	protected final File getCurrentDir() {
-		return new File(m_sim.getCurrentDir());
+		return new File(sim.getCurrentDir());
 	}
 
 	/**
@@ -230,7 +230,7 @@ public abstract class ConsoleCommand {
 	 * @param path
 	 */
 	protected final void setCurrentDir(String path) {
-		m_sim.setCurrentDir(path);
+		sim.setCurrentDir(path);
 	}
 
 	/**
@@ -262,7 +262,7 @@ public abstract class ConsoleCommand {
 	 * @return
 	 */
 	protected final File getFile(String aKey) {
-		return m_sim.getFile(aKey);
+		return sim.getFile(aKey);
 	}
 
 	/**
@@ -270,7 +270,7 @@ public abstract class ConsoleCommand {
 	 * @return
 	 */
 	public List getCommandHistory() {
-		return m_sim.getCommandHistory();
+		return sim.getCommandHistory();
 	}
 
 	/**
@@ -278,7 +278,7 @@ public abstract class ConsoleCommand {
 	 * @param str
 	 */
 	protected final void displayPrompt(String str) {
-		m_sim.displayPrompt(str);
+		sim.displayPrompt(str);
 	}
 
 	/**
@@ -286,7 +286,7 @@ public abstract class ConsoleCommand {
 	 * @param str
 	 */
 	protected final void displayMessage(String str) {
-		m_sim.displayMessage(str);
+		sim.displayMessage(str);
 	}
 
 	/**
@@ -294,7 +294,7 @@ public abstract class ConsoleCommand {
 	 * @return
 	 */
 	public boolean getVerbose() {
-		return m_sim.getVerbose();
+		return sim.getVerbose();
 	}
 
 	/**
@@ -303,7 +303,7 @@ public abstract class ConsoleCommand {
 	 * @return
 	 */
 	protected boolean isScript(String name) {
-		return m_sim.isScript(name);
+		return sim.isScript(name);
 	}
 
 	/**
@@ -341,6 +341,6 @@ public abstract class ConsoleCommand {
 	 * @param line
 	 */
 	protected void processLine(String line) {
-		m_sim.processLine(line);
+		sim.processLine(line);
 	}
 }

@@ -64,10 +64,10 @@ public class Console extends WindowAdapter implements WindowListener,ActionListe
 {
 	private JFrame frame;
 	private JTextArea textArea;
-	private Thread reader_out;
-	private Thread reader_err;
-	private PipedInputStream pin_out;
-	private PipedInputStream pin_err;
+	private Thread readerOut;
+	private Thread readerErr;
+	private PipedInputStream pinOut;
+	private PipedInputStream pinErr;
 
 	/**
 	 *
@@ -107,12 +107,12 @@ public class Console extends WindowAdapter implements WindowListener,ActionListe
 		frame.pack();
 		frame.setVisible(true);
 
-		pin_out=new PipedInputStream();
-		pin_err=new PipedInputStream();
+		pinOut=new PipedInputStream();
+		pinErr=new PipedInputStream();
 		PipedOutputStream pout=new PipedOutputStream();
 		PipedOutputStream perr=new PipedOutputStream();
-		pout.connect(pin_out);
-		perr.connect(pin_err);
+		pout.connect(pinOut);
+		perr.connect(pinErr);
 		/**
 		 * TODO: save the old out and err
 		 */
@@ -120,13 +120,13 @@ public class Console extends WindowAdapter implements WindowListener,ActionListe
 		System.setErr(new PrintStream(perr,true));
 
 		// Starting two seperate threads to read from the PipedInputStreams
-		reader_out=new Thread(new StreamHandler(pin_out,textArea,p));
-		//reader_out.setDaemon(true);
-		reader_out.start();
+		readerOut=new Thread(new StreamHandler(pinOut,textArea,p));
+		//readerOut.setDaemon(true);
+		readerOut.start();
 
-		reader_err=new Thread(new StreamHandler(pin_err,textArea,p));
-		//reader_err.setDaemon(true);
-		reader_err.start();
+		readerErr=new Thread(new StreamHandler(pinErr,textArea,p));
+		//readerErr.setDaemon(true);
+		readerErr.start();
 
 		// testing part
 		// you may omit this part for your application
@@ -144,12 +144,12 @@ public class Console extends WindowAdapter implements WindowListener,ActionListe
 	@Override
 	public synchronized void windowClosed(WindowEvent evt)
 	{
-		reader_out.interrupt();
-		reader_err.interrupt();
-		reader_out.myJoin();
-		reader_err.myJoin();
-		pin_err.close();
-		pin_out.close();
+		readerOut.interrupt();
+		readerErr.interrupt();
+		readerOut.myJoin();
+		readerErr.myJoin();
+		pinErr.close();
+		pinOut.close();
 		System.exit(0);
 	}
 

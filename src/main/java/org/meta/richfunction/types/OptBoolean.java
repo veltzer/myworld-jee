@@ -80,7 +80,7 @@ public class OptBoolean implements Option<Boolean> {
 	 * @return
 	 */
 	@Override
-	public Boolean ValueFromString(String s) {
+	public Boolean valueFromString(String s) {
 		if(s.equals("true")) {
 			return Boolean.TRUE;
 		} else {
@@ -98,7 +98,7 @@ public class OptBoolean implements Option<Boolean> {
 	 * @return
 	 */
 	@Override
-	public String StringFromValue(Boolean val) {
+	public String stringFromValue(Boolean val) {
 		if(val.booleanValue()) {
 			return "true";
 		} else {

@@ -51,14 +51,14 @@ public class PlayMidi {
 	}
 	public static Sequencer getSeq(String sqname,String outputDev) {
 		try {
-			Sequencer sm_sequencer=(Sequencer)getDevice(sqname);
-			sm_sequencer.open();
+			Sequencer sequencer=(Sequencer)getDevice(sqname);
+			sequencer.open();
 			MidiDevice outputDevice=getDevice(outputDev);
 			outputDevice.open();
 			Receiver midiReceiver =outputDevice.getReceiver();
-			Transmitter midiTransmitter = sm_sequencer.getTransmitter();
+			Transmitter midiTransmitter = sequencer.getTransmitter();
 			midiTransmitter.setReceiver(midiReceiver);
-			return sm_sequencer;
+			return sequencer;
 		} catch (MidiUnavailableException ex) {
 			throw new RuntimeException(ex);
 		}

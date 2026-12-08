@@ -32,10 +32,10 @@ public class Set extends ConsoleCommand {
 		}
 		else if (args.length == 2) {
 			if( "?".equals( args[1] ) ) {
-				m_sim.displayMessage( args[0] + "=" + System.getProperty( args[0] ) );
+				sim.displayMessage( args[0] + "=" + System.getProperty( args[0] ) );
 			}
 			else { System.setProperty( args[0], args[1] );
-				m_sim.displayMessage(args[0] + " = " + System.getProperty(args[0]));
+				sim.displayMessage(args[0] + " = " + System.getProperty(args[0]));
 			}
 		}
 	}

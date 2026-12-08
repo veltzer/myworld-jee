@@ -5,16 +5,16 @@ import org.apache.commons.configuration.DatabaseConfiguration;
 
 public class Config {
 	private static Configuration config = null;
-	private static final String table = "t_option";
-	private static final String col_key = "f_name";
-	private static final String col_val = "f_value";
+	private static final String TABLE = "t_option";
+	private static final String COL_KEY = "f_name";
+	private static final String COL_VAL = "f_value";
 
 	public static Configuration getConfig() {
 		if (config != null) {
 			return config;
 		} else {
 			config = new DatabaseConfiguration(DataSource.getDataSource(),
-					table, col_key, col_val);
+					TABLE, COL_KEY, COL_VAL);
 			/*
 			 * ConfigurationFactory factory = new
 			 * ConfigurationFactory("config.xml"); try { config =

@@ -49,5 +49,8 @@ public interface Jncurses extends Library {
 	void beep();
 	void flash();
 
+	// JNA binds each method to the C function of the same name, so this one
+	// keeps ncurses' name for it.
+	@SuppressWarnings("checkstyle:MethodName")
 	int curs_set(int visibility);
 }

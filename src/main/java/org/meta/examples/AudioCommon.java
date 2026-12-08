@@ -54,13 +54,13 @@ import javax.sound.sampled.TargetDataLine;
  */
 public class AudioCommon
 {
-	private static boolean		DEBUG = false;
+	private static boolean		debug = false;
 
 
 
 	public static void setDebug(boolean bDebug)
 	{
-		DEBUG = bDebug;
+		debug = bDebug;
 	}
 
 
@@ -212,7 +212,7 @@ public class AudioCommon
 			}
 			else
 			{
-				if (DEBUG) { out("AudioCommon.getTargetDataLine(): using default mixer"); }
+				if (debug) { out("AudioCommon.getTargetDataLine(): using default mixer"); }
 				targetDataLine = (TargetDataLine) AudioSystem.getLine(info);
 			}
 
@@ -220,19 +220,19 @@ public class AudioCommon
 			 *	The line is there, but it is not yet ready to
 			 *	receive audio data. We have to open the line.
 			 */
-			if (DEBUG) { out("AudioCommon.getTargetDataLine(): opening line..."); }
+			if (debug) { out("AudioCommon.getTargetDataLine(): opening line..."); }
 			targetDataLine.open(audioFormat, nBufferSize);
-			if (DEBUG) { out("AudioCommon.getTargetDataLine(): opened line"); }
+			if (debug) { out("AudioCommon.getTargetDataLine(): opened line"); }
 		}
 		catch (LineUnavailableException e)
 		{
-			if (DEBUG) { e.printStackTrace(); }
+			if (debug) { e.printStackTrace(); }
 		}
 		catch (IllegalArgumentException | SecurityException e)
 		{
-			if (DEBUG) { e.printStackTrace(); }
+			if (debug) { e.printStackTrace(); }
 		}
-			if (DEBUG) { out("AudioCommon.getTargetDataLine(): returning line: " + targetDataLine); }
+			if (debug) { out("AudioCommon.getTargetDataLine(): returning line: " + targetDataLine); }
 		return targetDataLine;
 	}
 

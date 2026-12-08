@@ -7,12 +7,12 @@ import java.io.PrintWriter;
  * @author Niraj Juneja
  */
 public class ConsoleSystemException extends java.lang.RuntimeException {
-	private final Throwable m_embeddedException;
+	private final Throwable embeddedException;
 
 	/** Creates new ConsoleSystemException */
 	public ConsoleSystemException() {
 		super();
-		m_embeddedException = null;
+		embeddedException = null;
 	}
 
 	/**
@@ -21,7 +21,7 @@ public class ConsoleSystemException extends java.lang.RuntimeException {
 	 */
 	public ConsoleSystemException(String str) {
 		super(str);
-		m_embeddedException = null;
+		embeddedException = null;
 	}
 
 	/**
@@ -31,43 +31,43 @@ public class ConsoleSystemException extends java.lang.RuntimeException {
 	 */
 	public ConsoleSystemException(String str, Throwable t) {
 		super(str);
-		m_embeddedException = t;
+		embeddedException = t;
 	}
 
 	@Override
 	public void printStackTrace() {
-		if (m_embeddedException == null) {
+		if (embeddedException == null) {
 			super.printStackTrace();
 
 			return;
 		}
 
 		System.err.println(this.getClass().getName() + ": " + this.getMessage());
-		m_embeddedException.printStackTrace();
+		embeddedException.printStackTrace();
 	}
 
 	@Override
 	public void printStackTrace(PrintStream s) {
-		if (m_embeddedException == null) {
+		if (embeddedException == null) {
 			super.printStackTrace(s);
 
 			return;
 		}
 
 		s.println(this.getClass().getName() + ": " + this.getMessage());
-		m_embeddedException.printStackTrace(s);
+		embeddedException.printStackTrace(s);
 	}
 
 	@Override
 	public void printStackTrace(PrintWriter s) {
-		if (m_embeddedException == null) {
+		if (embeddedException == null) {
 			super.printStackTrace(s);
 
 			return;
 		}
 
 		s.println(this.getClass().getName() + ": " + this.getMessage());
-		m_embeddedException.printStackTrace(s);
+		embeddedException.printStackTrace(s);
 	}
 }
 

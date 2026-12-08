@@ -22,14 +22,14 @@ public class Ls extends ConsoleCommand {
 	private static final String DESC="used to display the directory listing.";
 	private static final String HELP="used to display the directory listing. The only wildcard allowed is '*' ";
 	private static final String NAME="ls";
-	private String m_filterEndsWith=null;
-	private String m_filterStartsWith=null;
+	private String filterEndsWith=null;
+	private String filterStartsWith=null;
 
 	// keeps the last list of the directory
-	private HashMap<Integer,File> m_lastLSMap = new HashMap<Integer,File>();
+	private HashMap<Integer,File> lastLSMap = new HashMap<Integer,File>();
 
 	// the date formate
-	private SimpleDateFormat m_dateFormatter = new SimpleDateFormat("mm/dd/yy hh:mm:ss");
+	private SimpleDateFormat dateFormatter = new SimpleDateFormat("mm/dd/yy hh:mm:ss");
 
 	// the constructor
 	/**
@@ -51,7 +51,7 @@ public class Ls extends ConsoleCommand {
 		if ((args.length == 2) && args[1].equals("-nomemory")) {
 			putInMap = false;
 		} else {
-			m_lastLSMap.clear();
+			lastLSMap.clear();
 		}
 
 		boolean echo=((args.length == 2) && args[1].equals("-noecho"))
@@ -63,8 +63,8 @@ public class Ls extends ConsoleCommand {
 
 		if (args.length > 0) {
 			if (args[0].indexOf("*") >= 0) {
-				m_filterStartsWith = args[0].substring(0, args[0].indexOf("*"));
-				m_filterEndsWith=args[0].substring(args[0].indexOf("*") + 1);
+				filterStartsWith = args[0].substring(0, args[0].indexOf("*"));
+				filterEndsWith=args[0].substring(args[0].indexOf("*") + 1);
 				dirArray		=currDir.list(new FileFilter());
 			} else {
 				super.throwCmdFailed("Invalid wildcard. The only wildcard allowed is '*'.");
@@ -87,7 +87,7 @@ public class Ls extends ConsoleCommand {
 				File currFile = lsList.get(listNo);
 
 				if (putInMap) {
-					m_lastLSMap.put(new Integer(listNo + 1), currFile);
+					lastLSMap.put(new Integer(listNo + 1), currFile);
 				}
 
 				if (echo) {
@@ -95,12 +95,12 @@ public class Ls extends ConsoleCommand {
 							? 0
 							: 1);
 
-					Console.out.println(Utilities.Pad(listNo + 1 + "", 5, Utilities.PAD_RIGHT) +			 // fileNo
-						Utilities.Pad(currFile.getName(), 30, Utilities.PAD_RIGHT) +						 // file name
-							Utilities.Pad(currFile.isDirectory()
+					Console.out.println(Utilities.pad(listNo + 1 + "", 5, Utilities.PAD_RIGHT) +			 // fileNo
+						Utilities.pad(currFile.getName(), 30, Utilities.PAD_RIGHT) +						 // file name
+							Utilities.pad(currFile.isDirectory()
 										? "< DIR >"
 										: fileLen + "KB", 15, Utilities.PAD_LEFT) + " " +				 // <DIR>/size
-											m_dateFormatter.format(new Date(currFile.lastModified())));	// date
+											dateFormatter.format(new Date(currFile.lastModified())));	// date
 				}
 			}
 		}
@@ -119,13 +119,13 @@ public class Ls extends ConsoleCommand {
 	 */
 	@Override
 	protected Map getShareMap() {
-		return m_lastLSMap;
+		return lastLSMap;
 	}
 
 	class FileFilter implements FilenameFilter {
 		@Override
 		public boolean accept(File dir, String name) {
-			return name.startsWith(m_filterStartsWith) && name.endsWith(m_filterEndsWith);
+			return name.startsWith(filterStartsWith) && name.endsWith(filterEndsWith);
 		}
 	}
 

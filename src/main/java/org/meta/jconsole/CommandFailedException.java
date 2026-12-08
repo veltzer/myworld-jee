@@ -8,14 +8,14 @@ import java.io.PrintWriter;
  * @author mark
  */
 public class CommandFailedException extends RuntimeException {
-	private final Throwable m_embeddedException;
+	private final Throwable embeddedException;
 
 	/**
 	 *
 	 */
 	public CommandFailedException() {
 		super();
-		m_embeddedException = null;
+		embeddedException = null;
 	}
 	/**
 	 *
@@ -23,7 +23,7 @@ public class CommandFailedException extends RuntimeException {
 	 */
 	public CommandFailedException(String m) {
 		super(m);
-		m_embeddedException = null;
+		embeddedException = null;
 	}
 	/**
 	 *
@@ -32,33 +32,33 @@ public class CommandFailedException extends RuntimeException {
 	 */
 	public CommandFailedException(String m, Throwable t) {
 		super(m);
-		m_embeddedException = t;
+		embeddedException = t;
 	}
 	@Override
 	public void printStackTrace() {
-		if (m_embeddedException == null) {
+		if (embeddedException == null) {
 			super.printStackTrace();
 			return;
 		}
 		System.err.println(this.getClass().getName() + ": " + this.getMessage());
-		m_embeddedException.printStackTrace();
+		embeddedException.printStackTrace();
 	}
 	@Override
 	public void printStackTrace(PrintStream s) {
-		if (m_embeddedException == null) {
+		if (embeddedException == null) {
 			super.printStackTrace(s);
 			return;
 		}
 		s.println(this.getClass().getName() + ": " + this.getMessage());
-		m_embeddedException.printStackTrace(s);
+		embeddedException.printStackTrace(s);
 	}
 	@Override
 	public void printStackTrace(PrintWriter s) {
-		if (m_embeddedException == null) {
+		if (embeddedException == null) {
 			super.printStackTrace(s);
 			return;
 		}
 		s.println(this.getClass().getName() + ": " + this.getMessage());
-		m_embeddedException.printStackTrace(s);
+		embeddedException.printStackTrace(s);
 	}
 }

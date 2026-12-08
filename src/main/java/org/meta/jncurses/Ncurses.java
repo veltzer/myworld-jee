@@ -61,13 +61,13 @@ public class Ncurses {
 	public void refresh() {
 		curses.refresh();
 	}
-	public void hide_cursor() {
+	public void hideCursor() {
 		curses.curs_set(0);
 	}
-	public void show_cursor() {
+	public void showCursor() {
 		curses.curs_set(1);
 	}
-	public void blink_cursor() {
+	public void blinkCursor() {
 		curses.curs_set(2);
 	}
 	public void eraseChar() {

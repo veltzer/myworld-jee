@@ -81,7 +81,7 @@ public class Cp extends ConsoleCommand {
 			// and copy a filtered result.
 			if (srcFileName.indexOf("*") != -1) {
 				if (!destFile.exists()) {
-					m_sim.processLine("mkdir " + destFile);
+					sim.processLine("mkdir " + destFile);
 				}
 
 				String[] filteredSrc = scanDir(srcFileName, super.getCurrentDir());
@@ -94,8 +94,8 @@ public class Cp extends ConsoleCommand {
 			} else {
 				copyFile(srcFile, destFile);
 			}
-		} catch (IOException io) {
-			super.throwCmdFailed("CP Command failed", io);
+		} catch (IOException ex) {
+			super.throwCmdFailed("CP Command failed", ex);
 		}
 	}
 

@@ -23,7 +23,7 @@ public final class JConsole implements Runnable {
 
 	private static final String[] EMPTY_ARR = new String[0];
 	private static final File DEF_FILE = new File(SystemProperties.get("user.home") + File.separator + "temp-sim.xml");
-	private static String VERSION = SystemProperties.get("jconsole.version");
+	private static final String VERSION = SystemProperties.get("jconsole.version");
 
 
 	private static final Class[] CMD_CLASS_LIST = new Class[] {
@@ -40,55 +40,55 @@ public final class JConsole implements Runnable {
 		org.meta.jconsole.commands.Cls.class,
 		org.meta.jconsole.commands.Ptrace.class
 	};
-	private static JConsole s_instance = null;
-	private ConsoleCommand _helpCommand;
+	private static JConsole singleton = null;
+	private ConsoleCommand helpCommand;
 
-	private List m_cmdList;
-	private Map m_cmdMap;
-	private String m_startCommand;
-	private String[] m_startArgs;
-	private BufferedReader m_stdinReader;
+	private List cmdList;
+	private Map cmdMap;
+	private String startCommand;
+	private String[] startArgs;
+	private BufferedReader stdinReader;
 
 	/* if set to true, the verbose output will be displayed on the screen */
-	private boolean m_verbose = false;
+	private boolean verbose = false;
 
 	/* hold the ConsoleHome */
-	private String m_consoleHome = null;
+	private String consoleHome = null;
 
 		/* holds the current dir */
-	private String m_currDir = null;
+	private String currDir = null;
 
 		/* keeps the alias for the commands defined in the property file*/
-	private HashMap<String,String[]> m_aliases = new HashMap<String,String[]>();
+	private HashMap<String,String[]> aliases = new HashMap<String,String[]>();
 
 		/* keeps the history of commands */
-	private List<HistoryEntry> m_histryRWList = new ArrayList<HistoryEntry>();
-	private List<HistoryEntry> m_histryROList = null;
+	private List<HistoryEntry> histryRWList = new ArrayList<HistoryEntry>();
+	private List<HistoryEntry> histryROList = null;
 
-	private int m_NoofCmdHist = 0;
+	private int noofCmdHist = 0;
 
 	/** Creates new JConsole */
 	private JConsole() throws ReflectiveOperationException {
 				Console.out.println("Java Console " + getVersion() + " starting...");
 		Console.out.println("");
 				String rootHome = SystemProperties.getConsoleHome();
-		m_consoleHome = "." ;
-		m_verbose = "true".equals(System.getProperty("verbose"));
+		consoleHome = "." ;
+		verbose = "true".equals(System.getProperty("verbose"));
 		try {
-			m_NoofCmdHist = Integer.parseInt( System.getProperty("commandhist") );
+			noofCmdHist = Integer.parseInt( System.getProperty("commandhist") );
 		} catch (NumberFormatException e) {
-			m_NoofCmdHist = 50; // default
+			noofCmdHist = 50; // default
 		}
 
-		File f = new File(m_consoleHome);
+		File f = new File(consoleHome);
 		if (! ( (f.exists()) && (f.isDirectory()) ) ){
-			m_consoleHome = ".";
+			consoleHome = ".";
 		}
-		this.setCurrentDir(m_consoleHome);
+		this.setCurrentDir(consoleHome);
 
-		m_histryROList = Collections.unmodifiableList(m_histryRWList);
+		histryROList = Collections.unmodifiableList(histryRWList);
 
-		m_stdinReader = new BufferedReader(new InputStreamReader(System.in));
+		stdinReader = new BufferedReader(new InputStreamReader(System.in));
 
 		loadAlias();
 		loadCommands();
@@ -104,11 +104,11 @@ public final class JConsole implements Runnable {
 	 */
 	public static void main(String [] args) {
 		JConsole con = JConsole.instance();
-		con.m_startCommand = args.length > 0 ? args[0] : null;
-		con.m_startArgs = EMPTY_ARR;
+		con.startCommand = args.length > 0 ? args[0] : null;
+		con.startArgs = EMPTY_ARR;
 		if (args.length > 0) {
-			con.m_startArgs = new String[args.length - 1];
-			System.arraycopy(args, 1, con.m_startArgs, 0, args.length-1);
+			con.startArgs = new String[args.length - 1];
+			System.arraycopy(args, 1, con.startArgs, 0, args.length-1);
 		}
 
 		Thread t = new Thread( con, "JConsole" );
@@ -134,7 +134,7 @@ public final class JConsole implements Runnable {
 			Console.err.println("Press Enter key...");
 			try {
 				new BufferedReader(new InputStreamReader(Console.in)).readLine();
-			} catch(IOException e2) {
+			} catch(IOException readError) {
 				// the console cannot be read: there is no key to wait for
 			}
 		}
@@ -148,14 +148,14 @@ public final class JConsole implements Runnable {
 	 * @return
 	 */
 	public static JConsole instance() {
-		if (s_instance == null) {
+		if (singleton == null) {
 			try {
-				s_instance = new JConsole();
+				singleton = new JConsole();
 			} catch (ReflectiveOperationException e) {
 				throw new ConsoleSystemException("Could not load JConsole." , e);
 			}
 		}
-		return s_instance;
+		return singleton;
 	}
 
 	private static String getVersion()
@@ -221,12 +221,12 @@ public final class JConsole implements Runnable {
 		Map<String,ConsoleCommand> m = new HashMap<String,ConsoleCommand>();
 		loadInternalCommands(m,l);
 		loadExternalCommands( m, l);
-		m_cmdList = Collections.unmodifiableList(l);
-		m_cmdMap = Collections.unmodifiableMap(m);
+		cmdList = Collections.unmodifiableList(l);
+		cmdMap = Collections.unmodifiableMap(m);
 
-		_helpCommand = (ConsoleCommand) m_cmdMap.get("help");
+		helpCommand = (ConsoleCommand) cmdMap.get("help");
 
-		if (_helpCommand == null) {
+		if (helpCommand == null) {
 			throw new ConsoleSystemException("help command was not be loaded.");
 		}
 	}
@@ -241,7 +241,7 @@ public final class JConsole implements Runnable {
 			String pName = (String)propNames.nextElement();
 			if ((pName.startsWith("alias.")) && (pName.length() > 6)) {
 				String val = System.getProperty(pName);
-				m_aliases.put(pName.substring(6), tokenizeLine(val));
+				aliases.put(pName.substring(6), tokenizeLine(val));
 			}
 		}
 	}
@@ -250,7 +250,7 @@ public final class JConsole implements Runnable {
 	 * To initialize all the commands
 	 */
 	private void initializeCommands() {
-		for (Iterator i = m_cmdList.iterator(); i.hasNext();) {
+		for (Iterator i = cmdList.iterator(); i.hasNext();) {
 			ConsoleCommand cmd = (ConsoleCommand) i.next();
 			cmd.initialize();
 		}
@@ -264,11 +264,11 @@ public final class JConsole implements Runnable {
 		Console.out.println("Type <help> for command list.");
 		Console.out.println("Type <help [command]> for help on specific commands.");
 		Console.out.println("");
-		if (m_startCommand != null) {
-			ConsoleCommand cmd = getCommand(m_startCommand);
+		if (startCommand != null) {
+			ConsoleCommand cmd = getCommand(startCommand);
 			if (cmd != null) {
-				Console.out.println("Running Command " + m_startCommand);
-				cmd.execute(m_startArgs);
+				Console.out.println("Running Command " + startCommand);
+				cmd.execute(startArgs);
 			}
 		}
 		while (true) {
@@ -285,7 +285,7 @@ public final class JConsole implements Runnable {
 	 */
 	public final void displayPrompt(String pstr) {
 		boolean printPath = "true".equals(System.getProperty("jconsole.prompt.path"));
-		String pathPrint = printPath ? m_currDir : "";
+		String pathPrint = printPath ? currDir : "";
 		Console.out.print("[" + pstr + " - " + pathPrint + "]> ");
 		Console.out.flush();
 	}
@@ -305,7 +305,7 @@ public final class JConsole implements Runnable {
 	 */
 	public final String getUserInput() {
 		try {
-			return m_stdinReader.readLine();
+			return stdinReader.readLine();
 		}
 		catch (IOException ioe) {
 			throw new RuntimeException(ioe.getMessage());
@@ -359,7 +359,7 @@ public final class JConsole implements Runnable {
 		if (arr.length == 0) {
 			return EMPTY_ARR;
 		}
-		String[] aliasVal = m_aliases.get(arr[0]);
+		String[] aliasVal = aliases.get(arr[0]);
 		if (aliasVal == null) {
 			return arr;
 		}
@@ -394,7 +394,7 @@ public final class JConsole implements Runnable {
 		ConsoleCommand cmd = getCommand(cmdRun);
 
 		if (!line.startsWith("!") && cmd != null) {
-			m_histryRWList.add( new HistoryEntry( line, cmd, arr ) );
+			histryRWList.add( new HistoryEntry( line, cmd, arr ) );
 		}
 
 		if (cmd == null) {
@@ -410,7 +410,7 @@ public final class JConsole implements Runnable {
 			}
 			else {
 				Console.out.println("Command or script " + cmdRun + " not found.");
-				executeCommand(_helpCommand, EMPTY_ARR);
+				executeCommand(helpCommand, EMPTY_ARR);
 			}
 
 			return;
@@ -418,8 +418,8 @@ public final class JConsole implements Runnable {
 
 		executeCommand(cmd, arr);
 
-		if (m_histryRWList.size() > m_NoofCmdHist ) {
-			m_histryRWList.remove(0);
+		if (histryRWList.size() > noofCmdHist ) {
+			histryRWList.remove(0);
 		}
 	}
 
@@ -429,8 +429,8 @@ public final class JConsole implements Runnable {
 		try {
 			cmd.execute(arr);
 		}
-		catch (CommandFailedException ee) {
-			System.err.println("Command " + cmd.getName() + " failed: " +ee.getMessage());
+		catch (CommandFailedException failure) {
+			System.err.println("Command " + cmd.getName() + " failed: " +failure.getMessage());
 		}
 		catch (RuntimeException exp) {
 			exp.printStackTrace();
@@ -438,11 +438,11 @@ public final class JConsole implements Runnable {
 	}
 
 	List getAllCommandsList() {
-		return m_cmdList;
+		return cmdList;
 	}
 
 	Map getAllCommandsMap() {
-		return m_cmdMap;
+		return cmdMap;
 	}
 
 	/**
@@ -451,7 +451,7 @@ public final class JConsole implements Runnable {
 	 * @return
 	 */
 	public ConsoleCommand getCommand(String cmdName) {
-		return (ConsoleCommand) m_cmdMap.get(cmdName);
+		return (ConsoleCommand) cmdMap.get(cmdName);
 	}
 
 
@@ -459,7 +459,7 @@ public final class JConsole implements Runnable {
 	 * To get the current console dir
 	 */
 	String getCurrentDir() {
-		return m_currDir;
+		return currDir;
 	}
 
 	/*
@@ -469,7 +469,7 @@ public final class JConsole implements Runnable {
 		File f = new File(dir);
 		if (f.exists() && f.isDirectory()) {
 			try {
-				m_currDir = f.getCanonicalPath();
+				currDir = f.getCanonicalPath();
 			} catch (IOException e) {
 				// the current directory stays as it was
 			}
@@ -484,7 +484,7 @@ public final class JConsole implements Runnable {
 	 * @return
 	 */
 	public List getCommandHistory() {
-		return m_histryROList;
+		return histryROList;
 	}
 
 	/**
@@ -492,7 +492,7 @@ public final class JConsole implements Runnable {
 	 * @return
 	 */
 	public boolean getVerbose() {
-		return m_verbose;
+		return verbose;
 	}
 
 
@@ -511,20 +511,20 @@ public final class JConsole implements Runnable {
 		// the execute logic
 		@Override
 		public void execute(String[] args) throws CommandFailedException {
-			if ((m_aliases == null) || (m_aliases.size() == 0)) {
+			if ((aliases == null) || (aliases.size() == 0)) {
 				super.throwCmdFailed("No Aliases...");
 			}
 			if (args.length == 0) { // display aliases
-				Iterator it = m_aliases.keySet().iterator();
+				Iterator it = aliases.keySet().iterator();
 				while (it.hasNext()) {
 					String key = (String)it.next();
-					String[] val = m_aliases.get(key);
+					String[] val = aliases.get(key);
 					dispAlias(key, val);
 				}
 				return;
 			}
 			if (args.length == 1 ) { // display given alias
-				String[] val = m_aliases.get(args[0]);
+				String[] val = aliases.get(args[0]);
 				if (val == null) {
 					super.throwCmdFailed("Alias not found");
 				}
@@ -534,7 +534,7 @@ public final class JConsole implements Runnable {
 
 			String[] vals = new String[args.length -1];
 			System.arraycopy(args, 1, vals, 0, vals.length);
-			m_aliases.put(args[0], vals);
+			aliases.put(args[0], vals);
 		}
 
 		private void dispAlias(String key, String[] val) {
@@ -558,10 +558,10 @@ public final class JConsole implements Runnable {
 	}
 
 	class HomeCommand extends ConsoleCommand {
-		private String PREFIX = "console.home.";
-		private int PRELEN = PREFIX.length();
+		private static final String PREFIX = "console.home.";
+		private static final int PRELEN = PREFIX.length();
 
-		private Map<String,String> m_alternateHomes = new HashMap<String,String>();
+		private Map<String,String> alternateHomes = new HashMap<String,String>();
 
 		public HomeCommand() {
 			super("home", "cd to the console home dir.",
@@ -573,8 +573,8 @@ public final class JConsole implements Runnable {
 		}
 
 		private void printHomes() {
-			Console.out.println("Console Home : " + m_consoleHome);
-			for (Iterator i = m_alternateHomes.entrySet().iterator(); i.hasNext();) {
+			Console.out.println("Console Home : " + consoleHome);
+			for (Iterator i = alternateHomes.entrySet().iterator(); i.hasNext();) {
 				Map.Entry e = (Map.Entry) i.next();
 				Console.out.println("Console Home, " + e.getKey() + " : " + e.getValue());
 			}
@@ -583,7 +583,7 @@ public final class JConsole implements Runnable {
 		@Override
 		public void execute(String[] args) throws CommandFailedException {
 			if (args == null || args.length == 0) {
-				this.setCurrentDir(m_consoleHome);
+				this.setCurrentDir(consoleHome);
 				return;
 			}
 			if (args.length > 0 && args[0].startsWith("-a")) {
@@ -591,7 +591,7 @@ public final class JConsole implements Runnable {
 				return;
 			}
 			if (args.length == 1) {
-				String path = m_alternateHomes.get(args[0]);
+				String path = alternateHomes.get(args[0]);
 				if (path == null) {
 					super.throwCmdFailed("Alternate home [" + args[0] + "] not defined.");
 				}
@@ -628,7 +628,7 @@ public final class JConsole implements Runnable {
 			if (!f.exists() || !f.isDirectory() || !f.canRead()) {
 				return false;
 			}
-			m_alternateHomes.put(key, f.getAbsolutePath());
+			alternateHomes.put(key, f.getAbsolutePath());
 			return true;
 		}
 

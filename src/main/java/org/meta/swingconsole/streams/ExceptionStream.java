@@ -36,7 +36,7 @@ public class ExceptionStream extends PrintStream implements Thread.UncaughtExcep
 	/**
 	 *
 	 */
-	public void Release() {
+	public void release() {
 		System.setOut(saveOut);
 		System.setErr(saveErr);
 	}

@@ -11,8 +11,8 @@ import org.meta.progress.Progress;
  */
 public class Echo extends RichFunction {
 
-	private static final String nameNewline="newline";
-	private static final String nameSpace="space";
+	private static final String NAME_NEWLINE="newline";
+	private static final String NAME_SPACE="space";
 	
 	/**
 	 *
@@ -23,12 +23,12 @@ public class Echo extends RichFunction {
 		addName("ec");
 		setDescription("echo stuff to the console");
 		OptBoolean oNewline=new OptBoolean();
-		oNewline.setName(nameNewline);
+		oNewline.setName(NAME_NEWLINE);
 		oNewline.setDescription("should I put a newline at the end");
 		oNewline.setDefault(true);
 		addOption(oNewline);
 		OptBoolean oSpace=new OptBoolean();
-		oSpace.setName(nameSpace);
+		oSpace.setName(NAME_SPACE);
 		oSpace.setDescription("should I put a space between the arguments");
 		oSpace.setDefault(true);
 		addOption(oSpace);
@@ -42,8 +42,8 @@ public class Echo extends RichFunction {
 	@Override
 	public void execute(Progress p,Arguments args) {
 		p.init("echo", false, false, false);
-		boolean bNewline=args.getBoolean(nameNewline);
-		boolean bSpace=args.getBoolean(nameSpace);
+		boolean bNewline=args.getBoolean(NAME_NEWLINE);
+		boolean bSpace=args.getBoolean(NAME_SPACE);
 		for(String x:args.getFreeArgs()) {
 			p.print(x);
 			if(bSpace) {

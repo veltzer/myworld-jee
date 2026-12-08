@@ -26,7 +26,7 @@ public class Utilities {
 	 * @param padPos
 	 * @return
 	 */
-	public static String Pad(String aStr, int aLength, int padPos) {
+	public static String pad(String aStr, int aLength, int padPos) {
 		StringBuffer theResult = new StringBuffer();
 
 		if ((aStr != null) && (aStr.length() > aLength)) {

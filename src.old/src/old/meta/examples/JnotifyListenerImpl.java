@@ -52,7 +52,7 @@ public class JnotifyListenerImpl implements JNotifyListener {
 		// application, this may not be required
 		try {
 			Thread.sleep(1000000);
-		} catch (InterruptedException e1) {
+		} catch (InterruptedException ex) {
 			Thread.currentThread().interrupt();
 		}
 

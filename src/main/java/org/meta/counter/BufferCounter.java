@@ -10,7 +10,7 @@ import java.nio.CharBuffer;
  * @author mark
  */
 public class BufferCounter implements Counter {
-	static final boolean direct=true;
+	static final boolean DIRECT=true;
 
 	/**
 	 *
@@ -31,7 +31,7 @@ public class BufferCounter implements Counter {
 	 */
 	public BufferCounter(int isize) {
 		size=isize;
-		if(direct) {
+		if(DIRECT) {
 			buf=ByteBuffer.allocateDirect(size*4);
 		} else {
 			buf=ByteBuffer.allocate(size*4);

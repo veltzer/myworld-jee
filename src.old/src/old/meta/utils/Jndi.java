@@ -9,13 +9,13 @@ import javax.sql.DataSource;
 
 public class Jndi {
 
-	private static final String type = "javax.sql.DataSource";
-	private static final String factory = "org.apache.commons.dbcp.BasicDataSourceFactory";
-	private static final String driverClassName = "com.mysql.jdbc.Driver";
-	private static final String url = "jdbc:mysql://localhost:3306/d_all";
-	private static final String username = "mark";
-	private static final String password = "";
-	private static final String resource = "jdbc/basic";
+	private static final String TYPE = "javax.sql.DataSource";
+	private static final String FACTORY = "org.apache.commons.dbcp.BasicDataSourceFactory";
+	private static final String DRIVER_CLASS_NAME = "com.mysql.jdbc.Driver";
+	private static final String URL = "jdbc:mysql://localhost:3306/d_all";
+	private static final String USERNAME = "mark";
+	private static final String PASSWORD = "";
+	private static final String RESOURCE = "jdbc/basic";
 
 	private static InitialContext ic = null;
 	private static DataSource ds = null;
@@ -27,13 +27,13 @@ public class Jndi {
 			System.setProperty(Context.PROVIDER_URL, "file:///tmp");
 			ic = new InitialContext();
 
-			Reference ref = new Reference(type, factory, null);
-			ref.add(new StringRefAddr("driverClassName", driverClassName));
-			ref.add(new StringRefAddr("url", url));
-			ref.add(new StringRefAddr("username", username));
-			ref.add(new StringRefAddr("password", password));
-			ic.rebind(resource, ref);
-			ds = (DataSource) ic.lookup(resource);
+			Reference ref = new Reference(TYPE, FACTORY, null);
+			ref.add(new StringRefAddr("driverClassName", DRIVER_CLASS_NAME));
+			ref.add(new StringRefAddr("url", URL));
+			ref.add(new StringRefAddr("username", USERNAME));
+			ref.add(new StringRefAddr("password", PASSWORD));
+			ic.rebind(RESOURCE, ref);
+			ds = (DataSource) ic.lookup(RESOURCE);
 		} catch (NamingException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

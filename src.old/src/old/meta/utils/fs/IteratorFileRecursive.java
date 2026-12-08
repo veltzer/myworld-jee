@@ -48,7 +48,7 @@ public class IteratorFileRecursive extends IteratorMultiple<File> {
 	 * @param str The file name to be added
 	 */
 	public void add(String... strings) {
-		List<File> lf=Utils.StringsToFiles(strings);
+		List<File> lf=Utils.stringsToFiles(strings);
 		Iterator ilf=lf.iterator();
 		addFirst(ilf);
 	}

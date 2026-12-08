@@ -40,7 +40,7 @@ public class TextArea extends JTextArea implements MouseListener, KeyListener, F
 	/**
 	 * Are we in command mode or history mode ?
 	 */
-	protected boolean in_cmd;
+	protected boolean inCmd;
 	/**
 	 * The current typed command
 	 */
@@ -64,7 +64,7 @@ public class TextArea extends JTextArea implements MouseListener, KeyListener, F
 	/**
 	 * Current entry in history (if we are in history mode
 	 */
-	protected int hist_index;
+	protected int histIndex;
 	/**
 	 *
 	 */
@@ -84,13 +84,13 @@ public class TextArea extends JTextArea implements MouseListener, KeyListener, F
 		// this is to enable us to get the tab keys
 		setFocusTraversalKeysEnabled(false);
 		cmd="";
-		in_cmd=true;
+		inCmd=true;
 		prompt="cmd> ";
 		append(prompt);
 		cmds=new Commands();
 		waiting=false;
 		history=new History();
-		hist_index=-1;
+		histIndex=-1;
 
 		enableEvents(AWTProgressEvent.EVENT_ID);
 		initHandle();
@@ -142,11 +142,11 @@ public class TextArea extends JTextArea implements MouseListener, KeyListener, F
 			append(new String(""+c));
 			String[] args;
 			String line;
-			if(in_cmd) {
+			if(inCmd) {
 				line=cmd;
 				history.add(cmd);
 			} else {
-				line=history.get(hist_index);
+				line=history.get(histIndex);
 			}
 			args=line.split("\\s");
 			// this will not throw an exception (functions
@@ -227,21 +227,21 @@ public class TextArea extends JTextArea implements MouseListener, KeyListener, F
 		}
 		if(e.getKeyCode()==KeyEvent.VK_UP) {
 			if(!history.isEmpty()) {
-				if(in_cmd && cmd.length()>0) {
+				if(inCmd && cmd.length()>0) {
 					history.add(cmd);
 					erase(cmd.length());
-					in_cmd=false;
+					inCmd=false;
 				}
-				if(in_cmd) {
-					hist_index=history.getLastIndex();
+				if(inCmd) {
+					histIndex=history.getLastIndex();
 				} else {
-					if(hist_index==0) {
+					if(histIndex==0) {
 						return;
 					}
-					hist_index--;
+					histIndex--;
 				}
-				in_cmd=false;
-				append(history.get(hist_index));
+				inCmd=false;
+				append(history.get(histIndex));
 			}
 			return;
 		}
@@ -253,9 +253,9 @@ public class TextArea extends JTextArea implements MouseListener, KeyListener, F
 		if(canPrint(keycode)) {
 			e.consume();
 			char c=e.getKeyChar();
-			if(!in_cmd) {
-				cmd=history.get(hist_index);
-				in_cmd=true;
+			if(!inCmd) {
+				cmd=history.get(histIndex);
+				inCmd=true;
 			}
 			append(new String(""+c));
 			cmd+=c;

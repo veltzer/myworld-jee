@@ -57,11 +57,11 @@ public interface Option<T> {
 	 * @param s
 	 * @return
 	 */
-	public T ValueFromString(String s);
+	public T valueFromString(String s);
 	/**
 	 *
 	 * @param val
 	 * @return
 	 */
-	public String StringFromValue(T val);
+	public String stringFromValue(T val);
 }

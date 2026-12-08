@@ -6,17 +6,17 @@ import org.gnu.readline.Readline;
 import org.gnu.readline.ReadlineLibrary;
 
 public abstract class Shell {
-	private boolean load_readline = false;
+	private boolean loadReadline = false;
 
 	private String appname = Config.getConfig().getString("myapp");
 
 	private String prompt = "myapp> ";
 
 	public Shell() {
-		if (load_readline) {
+		if (loadReadline) {
 			try {
 				Readline.load(ReadlineLibrary.GnuReadline);
-			} catch (UnsatisfiedLinkError ignore_me) {
+			} catch (UnsatisfiedLinkError ignored) {
 				System.err
 						.println("couldn't load readline lib. Using simple stdin.");
 			}

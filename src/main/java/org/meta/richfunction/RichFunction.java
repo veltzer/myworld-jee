@@ -143,7 +143,7 @@ public abstract class RichFunction {
 				String key=x.substring(1, index);
 				String value=x.substring(index+1);
 				Option option=getOption(key);
-				Object o=option.ValueFromString(value);
+				Object o=option.valueFromString(value);
 				args.put(key,o);
 			} else {
 				args.addFreeArg(x);

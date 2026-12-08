@@ -42,7 +42,7 @@ public class TextAreaStream extends PrintStream {
 	/**
 	 *
 	 */
-	public void Release() {
+	public void release() {
 		System.setOut(saveOut);
 		System.setErr(saveErr);
 	}

@@ -8,15 +8,15 @@ public class HistoryEntry {
 	/**
 	 *
 	 */
-	protected String m_cmdString;
+	protected String cmdString;
 	/**
 	 *
 	 */
-	protected ConsoleCommand m_cmd;
+	protected ConsoleCommand cmd;
 	/**
 	 *
 	 */
-	protected String[] m_args;
+	protected String[] args;
 
 	/**
 	 *
@@ -25,26 +25,26 @@ public class HistoryEntry {
 	 * @param args
 	 */
 	public HistoryEntry(String aCmdString, ConsoleCommand aCmd, String[] args) {
-		m_cmdString=aCmdString;
-		m_cmd=aCmd;
-		m_args=args;
+		cmdString=aCmdString;
+		cmd=aCmd;
+		this.args=args;
 	}
 	/**
 	 *
 	 * @return
 	 */
 	public ConsoleCommand getCommand() {
-		return m_cmd;
+		return cmd;
 	}
 	/**
 	 *
 	 * @return
 	 */
 	public String[] getArgs() {
-		return m_args;
+		return args;
 	}
 	@Override
 	public String toString() {
-		return m_cmdString;
+		return cmdString;
 	}
 }

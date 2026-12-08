@@ -15,7 +15,7 @@ public class Utils {
 	 * @param strings
 	 * @return The list of files as an ArrayList
 	 */
-	static List<File> StringsToFiles(String[] strings) {
+	static List<File> stringsToFiles(String[] strings) {
 		List<File> lf=new ArrayList<File>();
 		for(String s:strings) {
 			lf.add(new File(s));

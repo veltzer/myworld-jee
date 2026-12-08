@@ -46,7 +46,7 @@ public class History extends ConsoleCommand {
 		}
 
 		for (int i = (cmdList.size() - histCount) + 1; i <= cmdList.size(); i++) {
-			Console.out.println(Utilities.Pad("!" + i, 5, Utilities.PAD_RIGHT) + (HistoryEntry) cmdList.get(i - 1));
+			Console.out.println(Utilities.pad("!" + i, 5, Utilities.PAD_RIGHT) + (HistoryEntry) cmdList.get(i - 1));
 		}
 	}
 

@@ -5,7 +5,7 @@ import org.hibernate.cfg.AnnotationConfiguration;
 
 public class HibernateUtils {
 
-	private static final SessionFactory sessionFactory = build();
+	private static final SessionFactory SESSION_FACTORY = build();
 
 	// Whatever stops the session factory from being built is reported and
 	// fails the class initialization.
@@ -22,6 +22,6 @@ public class HibernateUtils {
 	}
 
 	public static SessionFactory getSessionFactory() {
-		return sessionFactory;
+		return SESSION_FACTORY;
 	}
 }
