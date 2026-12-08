@@ -8,13 +8,14 @@ import java.io.PrintWriter;
  * @author mark
  */
 public class CommandFailedException extends RuntimeException {
-	private Throwable m_embeddedException;
+	private final Throwable m_embeddedException;
 
 	/**
 	 *
 	 */
 	public CommandFailedException() {
 		super();
+		m_embeddedException = null;
 	}
 	/**
 	 *
@@ -22,6 +23,7 @@ public class CommandFailedException extends RuntimeException {
 	 */
 	public CommandFailedException(String m) {
 		super(m);
+		m_embeddedException = null;
 	}
 	/**
 	 *

@@ -37,7 +37,7 @@ public class SynchronizedProxy implements InvocationHandler {
 	 * @param o
 	 * @return
 	 */
-	static public <T> T wrap(T o) {
+	public static <T> T wrap(T o) {
 		Class[] interfaces={ o.getClass() };
 		SynchronizedProxy p=new SynchronizedProxy(o);
 		@SuppressWarnings("unchecked")

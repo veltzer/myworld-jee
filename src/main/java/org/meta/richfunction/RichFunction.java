@@ -107,7 +107,7 @@ public abstract class RichFunction {
 	 * @param p
 	 * @param args
 	 */
-	abstract public void execute(Progress p,Arguments args);
+	public abstract void execute(Progress p,Arguments args);
 
 	/**
 	 *

@@ -4,7 +4,7 @@ package org.meta.location;
  * Current location class. This is a single pattern.
  * @author mark
  */
-public class Current {
+public final class Current {
 
 	protected double longitude;
 

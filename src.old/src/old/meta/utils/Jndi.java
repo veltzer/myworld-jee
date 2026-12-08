@@ -9,16 +9,16 @@ import javax.sql.DataSource;
 
 public class Jndi {
 
-	static private final String type = "javax.sql.DataSource";
-	static private final String factory = "org.apache.commons.dbcp.BasicDataSourceFactory";
-	static private final String driverClassName = "com.mysql.jdbc.Driver";
-	static private final String url = "jdbc:mysql://localhost:3306/d_all";
-	static private final String username = "mark";
-	static private final String password = "";
-	static private final String resource = "jdbc/basic";
+	private static final String type = "javax.sql.DataSource";
+	private static final String factory = "org.apache.commons.dbcp.BasicDataSourceFactory";
+	private static final String driverClassName = "com.mysql.jdbc.Driver";
+	private static final String url = "jdbc:mysql://localhost:3306/d_all";
+	private static final String username = "mark";
+	private static final String password = "";
+	private static final String resource = "jdbc/basic";
 
-	static private InitialContext ic = null;
-	static private DataSource ds = null;
+	private static InitialContext ic = null;
+	private static DataSource ds = null;
 
 	public static void setup() {
 		try {

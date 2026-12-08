@@ -45,9 +45,9 @@ public interface Jncurses extends Library {
 
 	int curs_set(int visibility);
 
-	final static char KEY_LF=10;
-	final static char KEY_ENTER=13;
-	final static char KEY_ESCAPE=27;
-	final static char KEY_BACKSPACE=127;
-	final static char KEY_TAB=9;
+	static final char KEY_LF=10;
+	static final char KEY_ENTER=13;
+	static final char KEY_ESCAPE=27;
+	static final char KEY_BACKSPACE=127;
+	static final char KEY_TAB=9;
 }

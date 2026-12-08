@@ -10,7 +10,7 @@ import org.meta.jncurses.Ncurses;
 
 public class Unicode {
 
-	static public void main(String[] args) {
+	public static void main(String[] args) {
 		/*
 		 * The next piece of code works and shows the unicode ok
 		 * both inside development environments and on the cmdline...

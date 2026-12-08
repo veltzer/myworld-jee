@@ -7,11 +7,12 @@ import java.io.PrintWriter;
  * @author Niraj Juneja
  */
 public class ConsoleSystemException extends java.lang.RuntimeException {
-	private Throwable m_embeddedException;
+	private final Throwable m_embeddedException;
 
 	/** Creates new ConsoleSystemException */
 	public ConsoleSystemException() {
 		super();
+		m_embeddedException = null;
 	}
 
 	/**
@@ -20,6 +21,7 @@ public class ConsoleSystemException extends java.lang.RuntimeException {
 	 */
 	public ConsoleSystemException(String str) {
 		super(str);
+		m_embeddedException = null;
 	}
 
 	/**

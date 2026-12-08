@@ -12,7 +12,7 @@ import javazoom.jl.player.Player;
 public class JlayerPlay {
 
 	// play the MP3 file to the sound card
-	static public void play(String filename) {
+	public static void play(String filename) {
 		Player player;
 		try {
 			FileInputStream fis=new FileInputStream(filename);

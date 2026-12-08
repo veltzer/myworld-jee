@@ -3,10 +3,10 @@ package meta.utils;
 import org.apache.commons.dbcp.BasicDataSource;
 
 public class DataSource {
-	static private final String driverClassName = "com.mysql.jdbc.Driver";
-	static private final String url = "jdbc:mysql://localhost:3306/d_all";
-	static private final String username = "mark";
-	static private final String password = "";
+	private static final String driverClassName = "com.mysql.jdbc.Driver";
+	private static final String url = "jdbc:mysql://localhost:3306/d_all";
+	private static final String username = "mark";
+	private static final String password = "";
 	static BasicDataSource bsd = null;
 
 	public static BasicDataSource getDataSource() {

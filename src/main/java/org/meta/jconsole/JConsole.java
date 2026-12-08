@@ -19,7 +19,7 @@ import org.meta.jconsole.commands.*;
  *
  * @author mark
  */
-public class JConsole implements Runnable {
+public final class JConsole implements Runnable {
 
 	private static final String[] EMPTY_ARR = new String[0];
 	private static final File DEF_FILE = new File(SystemProperties.get("user.home") + File.separator + "temp-sim.xml");
@@ -84,7 +84,9 @@ public class JConsole implements Runnable {
 		t.start();
 		try {
 			t.join();
-		} catch( InterruptedException e) {}
+		} catch( InterruptedException e) {
+			Thread.currentThread().interrupt();
+		}
 	}
 
 
@@ -100,6 +102,7 @@ public class JConsole implements Runnable {
 			try {
 				new BufferedReader(new InputStreamReader(Console.in)).readLine();
 			} catch(Exception e2) {
+				// the console cannot be read: there is no key to wait for
 			}
 		}
 	}
@@ -457,7 +460,11 @@ public class JConsole implements Runnable {
 	void setCurrentDir(String dir) {
 		File f = new File(dir);
 		if (f.exists() && f.isDirectory()) {
-			try {m_currDir = f.getCanonicalPath(); } catch (IOException e) {}
+			try {
+				m_currDir = f.getCanonicalPath();
+			} catch (IOException e) {
+				// the current directory stays as it was
+			}
 		}
 	}
 

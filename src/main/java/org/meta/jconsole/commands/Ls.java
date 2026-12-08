@@ -14,25 +14,6 @@ import org.meta.jconsole.Console;
 import org.meta.jconsole.ConsoleCommand;
 import org.meta.jconsole.Utilities;
 
-
-class FileComparator implements Comparator<File> {
-	@Override
-	public int compare(File f1, File f2) {
-		int result = 0;
-		if (f1 == f2) {
-			result = 0;
-		} else if (f1.isDirectory() &&!f2.isDirectory()) {
-			result = -1;
-		} else if (!f1.isDirectory() && f2.isDirectory()) {
-			result = 1;
-		} else {
-			result = f1.getName().compareTo(f2.getName());
-		}
-
-		return result;
-	}
-
-}
 /**
  *
  * @author mark
@@ -146,5 +127,24 @@ public class Ls extends ConsoleCommand {
 		public boolean accept(File dir, String name) {
 			return name.startsWith(m_filterStartsWith) && name.endsWith(m_filterEndsWith);
 		}
+	}
+
+	private static class FileComparator implements Comparator<File> {
+		@Override
+		public int compare(File f1, File f2) {
+			int result = 0;
+			if (f1 == f2) {
+				result = 0;
+			} else if (f1.isDirectory() &&!f2.isDirectory()) {
+				result = -1;
+			} else if (!f1.isDirectory() && f2.isDirectory()) {
+				result = 1;
+			} else {
+				result = f1.getName().compareTo(f2.getName());
+			}
+
+			return result;
+		}
+
 	}
 }

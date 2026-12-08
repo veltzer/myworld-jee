@@ -8,9 +8,9 @@ import java.io.File;
  */
 public class Conf {
 
-	static private Conf instance=null;
+	private static Conf instance=null;
 
-	static public Conf getInstance() {
+	public static Conf getInstance() {
 		if(instance==null) {
 			instance=new Conf();
 		}
@@ -33,9 +33,9 @@ public class Conf {
 				return "";
 			case CONF_TWITTER_TOKEN_FILE:
 				return "~/.twitter.token";
+			default:
+				throw new RuntimeException("cannot find conf id "+id);
 		}
-		// this is unreachable code...
-		throw new RuntimeException("cannot find conf id "+id);
 	}
 	public File getFolder(ConfId id) {
 		switch(id) {
@@ -45,8 +45,9 @@ public class Conf {
 				return new File("music_issues.txt");
 			case CONF_MUSIC_STATS:
 				return new File("music_stats.txt");
+			default:
+				throw new RuntimeException("cannot find conf id "+id);
 		}
-		throw new RuntimeException("cannot find conf id "+id);
 	}
 	public boolean getBoolean(ConfId id) {
 		switch(id) {
@@ -56,8 +57,9 @@ public class Conf {
 				return true;
 			case CONF_MUSIC_PRINTISSUES:
 				return true;
+			default:
+				throw new RuntimeException("cannot find conf id "+id);
 		}
-		throw new RuntimeException("cannot find conf id "+id);
 	}
 
 	/*

@@ -36,7 +36,7 @@ import org.farng.mp3.id3.AbstractID3v2;
 public class Mp3Tags {
 
 
-	static public void main(String[] args) throws TagException {
+	public static void main(String[] args) throws TagException {
 		String filename="/home/mark/links/topics_archive/audio/music/by_name/Queen/(1973) Queen/01 - Keep Yourself Alive.mp3";
 		Logger.getLogger(Logger.GLOBAL_LOGGER_NAME).setLevel(Level.OFF);
 		AudioFile f;

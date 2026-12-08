@@ -53,12 +53,13 @@ public class JnotifyListenerImpl implements JNotifyListener {
 		try {
 			Thread.sleep(1000000);
 		} catch (InterruptedException e1) {
+			Thread.currentThread().interrupt();
 		}
 
 		// to remove watch the watch
 		boolean res = JNotify.removeWatch(watchID);
 		if (!res) {
-			// invalid watch ID specified.
+			System.err.println("invalid watch ID specified");
 		}
 	}
 }

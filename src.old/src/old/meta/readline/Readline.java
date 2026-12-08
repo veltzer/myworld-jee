@@ -18,7 +18,7 @@ import jcurses.system.InputChar;
  * - enable to set the color (background and foreground) from the console.
  **/
 
-public class Readline {
+public final class Readline {
 	static final int KEY_ENTER = 10;
 	static final int KEY_ESC = 27;
 	private int xpos;
@@ -34,7 +34,7 @@ public class Readline {
 		return height;
 	}
 
-	static public synchronized Readline getInstance() {
+	public static synchronized Readline getInstance() {
 		if (instance == null) {
 			instance = new Readline();
 		}
@@ -83,7 +83,8 @@ public class Readline {
 		int index = 0;
 		while (xpos + length - index > width) {
 			int cur_len = width - xpos;
-			print(sb, index, index += cur_len);
+			print(sb, index, index + cur_len);
+			index += cur_len;
 			xpos = 0;
 			ypos++;
 		}

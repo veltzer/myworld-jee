@@ -36,7 +36,7 @@ public class RuntimeExceptionProxy implements InvocationHandler {
 	 * @param o The object to wrap
 	 * @return The wrapped object (same interface as T)
 	 */
-	static public <T> T wrap(T o) {
+	public static <T> T wrap(T o) {
 		Class[] interfaces={ o.getClass() };
 		RuntimeExceptionProxy p=new RuntimeExceptionProxy(o);
 		@SuppressWarnings("unchecked")

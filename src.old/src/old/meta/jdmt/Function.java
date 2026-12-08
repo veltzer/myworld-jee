@@ -1,5 +1,5 @@
 package meta.jdmt;
 
 public abstract class Function {
-	abstract public void activate();
+	public abstract void activate();
 }

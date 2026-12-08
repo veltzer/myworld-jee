@@ -5,8 +5,8 @@ package org.meta.jconsole;
  * @author mark
  */
 public class CommandResultException extends CommandFailedException {
-	private int m_code;
-	private Object m_result;
+	private final int m_code;
+	private final Object m_result;
 
 	/**
 	 *

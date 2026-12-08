@@ -66,10 +66,8 @@ public class Cp extends ConsoleCommand {
 		 * 4 exist relative dir.file -> File
 		 * 5-8 with absolute path
 		 */
-		if ((destFile != null) && destFile.exists() && destFile.isDirectory()) {
-
-			// Do nothing: it is an absolute path
-		} else {
+		// An existing absolute directory is used as it is.
+		if (destFile == null || !destFile.exists() || !destFile.isDirectory()) {
 
 			// It is: a new relative file or directory
 			destFile = new File(getCurrentDir(), destFileName);

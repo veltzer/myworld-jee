@@ -20,17 +20,17 @@ import org.meta.util.Utils;
  * more along these lines...
  * @author mark
  */
-public class IssueHandler {
+public final class IssueHandler {
 	private Set<IIssue> set;
 	private IssueHandler() {
 		set=new LinkedHashSet<IIssue>();
 	}
-	static private IssueHandler theInstance=null;
+	private static IssueHandler theInstance=null;
 	/**
 	 * TODO: this synchronized thing is no good.
 	 * @return
 	 */
-	static public synchronized IssueHandler getInstance() {
+	public static synchronized IssueHandler getInstance() {
 		if(theInstance==null) {
 			theInstance=new IssueHandler();
 		}

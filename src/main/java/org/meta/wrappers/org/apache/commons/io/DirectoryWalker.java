@@ -41,7 +41,7 @@ public class DirectoryWalker extends org.apache.commons.io.DirectoryWalker {
 	 * @throws java.io.IOException
 	 */
 	@Override
-	final protected boolean handleDirectory(File directory, int depth, Collection results) throws IOException {
+	protected final boolean handleDirectory(File directory, int depth, Collection results) throws IOException {
 		//super.handleDirectory(directory, depth, results);
 		return handleDirectory(directory, depth);
 	}
@@ -54,7 +54,7 @@ public class DirectoryWalker extends org.apache.commons.io.DirectoryWalker {
 	 * @throws java.io.IOException
 	 */
 	@Override
-	final protected void handleDirectoryEnd(File directory, int depth, Collection results) throws IOException {
+	protected final void handleDirectoryEnd(File directory, int depth, Collection results) throws IOException {
 		super.handleDirectoryEnd(directory, depth, results);
 		handleDirectoryEnd(directory,depth);
 	}
@@ -68,7 +68,7 @@ public class DirectoryWalker extends org.apache.commons.io.DirectoryWalker {
 	 * @throws java.io.IOException
 	 */
 	@Override
-	final protected void handleFile(File file, int depth, Collection results) throws IOException {
+	protected final void handleFile(File file, int depth, Collection results) throws IOException {
 		super.handleFile(file, depth, results);
 		handleFile(file,depth);
 		p.workl(file.getName());
@@ -89,7 +89,7 @@ public class DirectoryWalker extends org.apache.commons.io.DirectoryWalker {
 	 * @throws java.io.IOException
 	 */
 	@Override
-	final protected void handleStart(File startDirectory, Collection results) throws IOException {
+	protected final void handleStart(File startDirectory, Collection results) throws IOException {
 		super.handleStart(startDirectory, results);
 		handleStart(startDirectory);
 		p.startl("walking");
@@ -109,7 +109,7 @@ public class DirectoryWalker extends org.apache.commons.io.DirectoryWalker {
 	 * @throws java.io.IOException
 	 */
 	@Override
-	final protected void handleEnd(Collection results) throws IOException {
+	protected final void handleEnd(Collection results) throws IOException {
 		super.handleEnd(results);
 		handleEnd();
 		p.endl("walking");
