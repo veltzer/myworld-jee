@@ -32,5 +32,5 @@ public class Exit extends ConsoleCommand {
 	 * @throws java.lang.Exception
 	 */
 	@Override
-	public void initialize() throws Exception {}
+	public void initialize() {}
 }

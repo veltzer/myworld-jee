@@ -40,8 +40,8 @@ public final class JConsole implements Runnable {
 		org.meta.jconsole.commands.Cls.class,
 		org.meta.jconsole.commands.Ptrace.class
 	};
-	private ConsoleCommand _helpCommand;
 	private static JConsole s_instance = null;
+	private ConsoleCommand _helpCommand;
 
 	private List m_cmdList;
 	private Map m_cmdMap;
@@ -67,72 +67,8 @@ public final class JConsole implements Runnable {
 
 	private int m_NoofCmdHist = 0;
 
-	/**
-	 *
-	 * @param args
-	 */
-	public static void main(String [] args) {
-		JConsole con = JConsole.instance();
-		con.m_startCommand = (args.length > 0 ? args[0] : null);
-		con.m_startArgs = EMPTY_ARR;
-		if (args.length > 0) {
-			con.m_startArgs = new String[args.length - 1];
-			System.arraycopy(args, 1, con.m_startArgs, 0, args.length-1);
-		}
-
-		Thread t = new Thread( con, "JConsole" );
-		t.start();
-		try {
-			t.join();
-		} catch( InterruptedException e) {
-			Thread.currentThread().interrupt();
-		}
-	}
-
-
-
-	@Override
-	 public void run() {
-		try {
-			start();
-		} catch(Exception e) {
-			Console.err.println("");
-			e.printStackTrace();
-			Console.err.println("Press Enter key...");
-			try {
-				new BufferedReader(new InputStreamReader(Console.in)).readLine();
-			} catch(Exception e2) {
-				// the console cannot be read: there is no key to wait for
-			}
-		}
-	}
-
-
-	/*
-	 * To make the class singlton.
-	 */
-	/**
-	 *
-	 * @return
-	 */
-	public static JConsole instance() {
-		if (s_instance == null) {
-			try {
-				s_instance = new JConsole();
-			} catch (Exception e) {
-				throw new ConsoleSystemException("Could not load JConsole." , e);
-			}
-		}
-		return s_instance;
-	}
-
-	private static String getVersion()
-	{
-	 return SystemProperties.get("jconsole.version");
-	}
-
 	/** Creates new JConsole */
-	private JConsole() throws Exception{
+	private JConsole() throws ReflectiveOperationException {
 				Console.out.println("Java Console " + getVersion() + " starting...");
 		Console.out.println("");
 				String rootHome = SystemProperties.getConsoleHome();
@@ -140,7 +76,7 @@ public final class JConsole implements Runnable {
 		m_verbose = "true".equals(System.getProperty("verbose"));
 		try {
 			m_NoofCmdHist = Integer.parseInt( System.getProperty("commandhist") );
-		} catch (Exception e) {
+		} catch (NumberFormatException e) {
 			m_NoofCmdHist = 50; // default
 		}
 
@@ -161,11 +97,78 @@ public final class JConsole implements Runnable {
 	}
 
 
-	private void addCommand(Map<String,ConsoleCommand> m, List<ConsoleCommand> l, ConsoleCommand cmd) throws Exception {
+
+	/**
+	 *
+	 * @param args
+	 */
+	public static void main(String [] args) {
+		JConsole con = JConsole.instance();
+		con.m_startCommand = args.length > 0 ? args[0] : null;
+		con.m_startArgs = EMPTY_ARR;
+		if (args.length > 0) {
+			con.m_startArgs = new String[args.length - 1];
+			System.arraycopy(args, 1, con.m_startArgs, 0, args.length-1);
+		}
+
+		Thread t = new Thread( con, "JConsole" );
+		t.start();
+		try {
+			t.join();
+		} catch( InterruptedException e) {
+			Thread.currentThread().interrupt();
+		}
+	}
+
+
+	// The console thread's last line of defence: whatever a command
+	// throws is reported, and the console waits for Enter.
+	@SuppressWarnings("checkstyle:IllegalCatch")
+	@Override
+	 public void run() {
+		try {
+			start();
+		} catch(RuntimeException e) {
+			Console.err.println("");
+			e.printStackTrace();
+			Console.err.println("Press Enter key...");
+			try {
+				new BufferedReader(new InputStreamReader(Console.in)).readLine();
+			} catch(IOException e2) {
+				// the console cannot be read: there is no key to wait for
+			}
+		}
+	}
+
+	/*
+	 * To make the class singlton.
+	 */
+	/**
+	 *
+	 * @return
+	 */
+	public static JConsole instance() {
+		if (s_instance == null) {
+			try {
+				s_instance = new JConsole();
+			} catch (ReflectiveOperationException e) {
+				throw new ConsoleSystemException("Could not load JConsole." , e);
+			}
+		}
+		return s_instance;
+	}
+
+	private static String getVersion()
+	{
+	 return SystemProperties.get("jconsole.version");
+	}
+
+
+	private void addCommand(Map<String,ConsoleCommand> m, List<ConsoleCommand> l, ConsoleCommand cmd) {
 		String name = cmd.getName();
 				if (m.get(name) != null) {
 			ConsoleCommand old = (ConsoleCommand) m.get(name);
-			throw new Exception("Cannot load 2 commands with same name, " + old.getClass().getName() + ", " + cmd.getClass().getName());
+			throw new ConsoleSystemException("Cannot load 2 commands with same name, " + old.getClass().getName() + ", " + cmd.getClass().getName());
 		}
 
 				cmd.setConsole(this);
@@ -174,7 +177,7 @@ public final class JConsole implements Runnable {
 
 	}
 
-	private void loadInternalCommands(Map<String,ConsoleCommand> m, List<ConsoleCommand> l) throws Exception {
+	private void loadInternalCommands(Map<String,ConsoleCommand> m, List<ConsoleCommand> l) throws ReflectiveOperationException {
 		//create commands
 		for (int i = 0; i < CMD_CLASS_LIST.length; i++) {
 			ConsoleCommand cmd = (ConsoleCommand) CMD_CLASS_LIST[i].newInstance();
@@ -184,7 +187,10 @@ public final class JConsole implements Runnable {
 		addCommand(m, l, new HomeCommand());
 	}
 
-	private void loadExternalCommands(Map<String,ConsoleCommand> m, List<ConsoleCommand> l ) throws Exception {
+	// A command named in the properties that fails to load, whatever the
+	// reason, is reported and skipped: the console starts without it.
+	@SuppressWarnings("checkstyle:IllegalCatch")
+	private void loadExternalCommands(Map<String,ConsoleCommand> m, List<ConsoleCommand> l ) {
 		String prefix = "jconsole.command.";
 		int prelen = prefix.length();
 
@@ -209,7 +215,7 @@ public final class JConsole implements Runnable {
 		}
 	}
 
-	private void loadCommands() throws Exception {
+	private void loadCommands() throws ReflectiveOperationException {
 
 		List<ConsoleCommand> l = new ArrayList<ConsoleCommand>();
 		Map<String,ConsoleCommand> m = new HashMap<String,ConsoleCommand>();
@@ -221,7 +227,7 @@ public final class JConsole implements Runnable {
 		_helpCommand = (ConsoleCommand) m_cmdMap.get("help");
 
 		if (_helpCommand == null) {
-			throw new Exception("help command was not be loaded.");
+			throw new ConsoleSystemException("help command was not be loaded.");
 		}
 	}
 
@@ -243,7 +249,7 @@ public final class JConsole implements Runnable {
 	/*
 	 * To initialize all the commands
 	 */
-	private void initializeCommands() throws Exception {
+	private void initializeCommands() {
 		for (Iterator i = m_cmdList.iterator(); i.hasNext();) {
 			ConsoleCommand cmd = (ConsoleCommand) i.next();
 			cmd.initialize();
@@ -253,7 +259,7 @@ public final class JConsole implements Runnable {
 	/*
 	 * Command Console Prompt
 	 */
-	private void start() throws Exception {
+	private void start() {
 		Console.out.println("");
 		Console.out.println("Type <help> for command list.");
 		Console.out.println("Type <help [command]> for help on specific commands.");
@@ -279,7 +285,7 @@ public final class JConsole implements Runnable {
 	 */
 	public final void displayPrompt(String pstr) {
 		boolean printPath = "true".equals(System.getProperty("jconsole.prompt.path"));
-		String pathPrint = (printPath ? m_currDir : "");
+		String pathPrint = printPath ? m_currDir : "";
 		Console.out.print("[" + pstr + " - " + pathPrint + "]> ");
 		Console.out.flush();
 	}
@@ -417,6 +423,8 @@ public final class JConsole implements Runnable {
 		}
 	}
 
+	// A command that fails is reported; the console goes on.
+	@SuppressWarnings("checkstyle:IllegalCatch")
 	private void executeCommand(ConsoleCommand cmd, String[] arr) {
 		try {
 			cmd.execute(arr);
@@ -540,7 +548,7 @@ public final class JConsole implements Runnable {
 		}
 
 		@Override
-		protected void initialize() throws Exception {
+		protected void initialize() {
 		}
 		/*
 		protected boolean needsMQ() {
@@ -604,7 +612,7 @@ public final class JConsole implements Runnable {
  */
 
 		@Override
-		protected void initialize() throws Exception {
+		protected void initialize() {
 			Properties p = System.getProperties();
 			for (Enumeration e = p.keys(); e.hasMoreElements();) {
 				String key = e.nextElement().toString();

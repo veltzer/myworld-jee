@@ -14,6 +14,22 @@ public class Arguments extends LinkedHashMap<String, Object> {
 	 */
 	protected String line;
 	/**
+	 * this is the name of the function executed
+	 */
+	protected String name;
+	/**
+	 * These are the free argument supplied to the function
+	 */
+	protected List<String> freeArgs;
+
+	/**
+	 *
+	 */
+	public Arguments() {
+		super();
+		freeArgs=new ArrayList<String>();
+	}
+	/**
 	 * @return the line
 	 */
 	public String getLine() {
@@ -25,10 +41,6 @@ public class Arguments extends LinkedHashMap<String, Object> {
 	public String getArgString() {
 		return line.substring(line.indexOf(" ")+1);
 	}
-	/**
-	 * this is the name of the function executed
-	 */
-	protected String name;
 
 	/**
 	 * @return The name of the function activated
@@ -43,18 +55,6 @@ public class Arguments extends LinkedHashMap<String, Object> {
 	 */
 	public void setName(String name) {
 		this.name = name;
-	}
-	/**
-	 * These are the free argument supplied to the function
-	 */
-	protected List<String> freeArgs;
-
-	/**
-	 *
-	 */
-	public Arguments() {
-		super();
-		freeArgs=new ArrayList<String>();
 	}
 	/**
 	 *

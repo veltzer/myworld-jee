@@ -3,6 +3,7 @@ package org.meta.util;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
+import java.lang.reflect.InvocationTargetException;
 
 /**
  * This class creates a wrapper that synchronized all access to the object
@@ -26,7 +27,7 @@ public class SynchronizedProxy implements InvocationHandler {
 		synchronized (proxy) {
 			try {
 				return method.invoke(obj, args);
-			} catch	(Exception e) {
+			} catch	(IllegalAccessException | InvocationTargetException e) {
 				throw new RuntimeException(e);
 			}
 		}

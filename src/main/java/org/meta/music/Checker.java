@@ -41,13 +41,6 @@ import org.meta.wrappers.org.apache.commons.io.DirectoryWalker;
 public class Checker extends DirectoryWalker {
 
 
-	/**
-	 * This is a non default constructor and we must have it...
-	 * @param p
-	 */
-	public Checker(Progress p) {
-		super(p);
-	}
 	protected int artists;
 	protected int albums;
 	protected int tracks;
@@ -57,6 +50,13 @@ public class Checker extends DirectoryWalker {
 	protected boolean bcheckExtension=true;
 	protected boolean bcheckMimeType=true;
 	protected boolean bcheckDotInName=true;
+	/**
+	 * This is a non default constructor and we must have it...
+	 * @param p
+	 */
+	public Checker(Progress p) {
+		super(p);
+	}
 
 	@Override
 	protected void handleStart(File startDirectory) {

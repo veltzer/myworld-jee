@@ -8,11 +8,15 @@ import javax.persistence.Temporal;
 
 @Entity
 public class Done implements Serializable {
+	private Long id;
+
+	private Date dateDone;
+
+	private String title;
+
 	public Done() {
 		dateDone = new Date();
 	}
-
-	private Long id;
 
 	@Id
 	public Long getId() {
@@ -23,8 +27,6 @@ public class Done implements Serializable {
 		this.id = id;
 	}
 
-	private Date dateDone;
-
     @Temporal(javax.persistence.TemporalType.DATE)
 	public Date getDateDone() {
 		return dateDone;
@@ -33,8 +35,6 @@ public class Done implements Serializable {
 	public void setDateDone(Date date) {
 		this.dateDone = date;
 	}
-
-	private String title;
 
 	public String getTitle() {
 		return title;

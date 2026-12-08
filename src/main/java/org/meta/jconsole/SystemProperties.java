@@ -3,6 +3,7 @@ package org.meta.jconsole;
 import java.io.File;
 import java.io.FileInputStream;
 import java.util.Properties;
+import java.io.IOException;
 
 /**
  * @author nzjuneja
@@ -42,7 +43,7 @@ public class SystemProperties {
 
 		try {
 			prop.load(new FileInputStream(file));
-		} catch (Exception ex) {
+		} catch (IOException ex) {
 			Console.pt("Properties File " + getConsoleHome()
 					+" Not found \n Proceeding with Default properties : \n Message : " + ex.getMessage());
 		}

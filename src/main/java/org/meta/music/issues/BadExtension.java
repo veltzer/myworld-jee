@@ -11,11 +11,6 @@ public class BadExtension extends Base {
 	 *
 	 */
 	protected String mime;
-
-	@Override
-	public String toString() {
-		return super.toString()+","+mime;
-	}
 	/**
 	 *
 	 * @param ifile
@@ -25,5 +20,10 @@ public class BadExtension extends Base {
 	public BadExtension(File ifile,int idepth,String imime) {
 		super(ifile,idepth);
 		mime=imime;
+	}
+
+	@Override
+	public String toString() {
+		return super.toString()+","+mime;
 	}
 }

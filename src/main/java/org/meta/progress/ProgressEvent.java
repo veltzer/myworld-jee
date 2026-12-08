@@ -8,15 +8,34 @@ public class ProgressEvent {
 
 	protected Progress progress;
 
-
-	public Progress getProgress() {
-		return progress;
-	}
-
 	/**
 	 *
 	 */
 	protected String message;
+
+	/**
+	 *
+	 */
+	protected int units;
+
+	/**
+	 * The type of the event
+	 */
+	protected Type type;
+
+	/**
+	 *
+	 * @param type the type of the event
+	 */
+	public ProgressEvent(Type itype,Progress iprogress) {
+		type=itype;
+		progress=iprogress;
+	}
+
+
+	public Progress getProgress() {
+		return progress;
+	}
 	/**
 	 *
 	 * @return
@@ -31,26 +50,6 @@ public class ProgressEvent {
 	 */
 	public void setMessage(String imessage) {
 		message = imessage;
-	}
-
-	/**
-	 *
-	 */
-	protected int units;
-	/**
-	 *
-	 * @return
-	 */
-	public int getUnits() {
-		return units;
-	}
-
-	/**
-	 *
-	 * @param units
-	 */
-	public void setUnits(int units) {
-		this.units = units;
 	}
 
 	/**
@@ -86,11 +85,21 @@ public class ProgressEvent {
 		 */
 		PRINT
 	, 	PRINTLN}
+	/**
+	 *
+	 * @return
+	 */
+	public int getUnits() {
+		return units;
+	}
 
 	/**
-	 * The type of the event
+	 *
+	 * @param units
 	 */
-	protected Type type;
+	public void setUnits(int units) {
+		this.units = units;
+	}
 
 	/**
 	 *
@@ -98,14 +107,5 @@ public class ProgressEvent {
 	 */
 	public Type getType() {
 		return type;
-	}
-
-	/**
-	 *
-	 * @param type the type of the event
-	 */
-	public ProgressEvent(Type itype,Progress iprogress) {
-		type=itype;
-		progress=iprogress;
 	}
 }

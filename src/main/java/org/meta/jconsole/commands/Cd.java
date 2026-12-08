@@ -2,6 +2,7 @@ package org.meta.jconsole.commands;
 
 import java.io.File;
 import org.meta.jconsole.ConsoleCommand;
+import java.io.IOException;
 
 /*
 * used to change the console directory
@@ -45,7 +46,7 @@ public class Cd extends ConsoleCommand {
 		}
 		try {
 			setCurrentDir(newDir.getCanonicalPath());
-		} catch(Exception e) {
+		} catch(IOException e) {
 			e.printStackTrace();
 			super.throwCmdFailed("change dir failed: " + newDir.getAbsolutePath(), e);
 		}
@@ -55,5 +56,5 @@ public class Cd extends ConsoleCommand {
 	 * @throws java.lang.Exception
 	 */
 	@Override
-	protected void initialize() throws Exception {}
+	protected void initialize() {}
 }

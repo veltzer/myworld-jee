@@ -133,6 +133,8 @@ public class TextArea extends JTextArea implements MouseListener, KeyListener, F
 		}
 	}
 
+	// A command that fails is reported at the prompt; the console goes on.
+	@SuppressWarnings("checkstyle:IllegalCatch")
 	@Override
 	public void keyPressed(KeyEvent e) {
 		if(e.getKeyCode()==KeyEvent.VK_ENTER) {

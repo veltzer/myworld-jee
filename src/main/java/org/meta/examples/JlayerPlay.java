@@ -5,6 +5,7 @@ import java.io.FileInputStream;
 import javazoom.jl.decoder.JavaLayerException;
 
 import javazoom.jl.player.Player;
+import java.io.FileNotFoundException;
 /**
  *
  * @author mark
@@ -19,7 +20,7 @@ public class JlayerPlay {
 			BufferedInputStream bis=new BufferedInputStream(fis);
 			player=new Player(bis);
 		}
-		catch (Exception e) {
+		catch (FileNotFoundException | JavaLayerException e) {
 			throw new RuntimeException(e);
 		}
 		try {

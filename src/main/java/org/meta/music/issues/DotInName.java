@@ -11,6 +11,14 @@ public class DotInName extends Base {
 
 	/**
 	 *
+	 * @param ifile
+	 * @param idepth
+	 */
+	public DotInName(File ifile, int idepth) {
+		super(ifile, idepth);
+	}
+	/**
+	 *
 	 */
 	@Override
 	public void handle() {
@@ -22,13 +30,5 @@ public class DotInName extends Base {
 		String newbase=base.replace(".","_");
 		String newname=newbase+ext;
 		Utils.renameRel(file.getAbsolutePath(),newname);
-	}
-	/**
-	 *
-	 * @param ifile
-	 * @param idepth
-	 */
-	public DotInName(File ifile, int idepth) {
-		super(ifile, idepth);
 	}
 }

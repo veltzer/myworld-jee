@@ -27,9 +27,8 @@ public class Ptrace extends ConsoleCommand{
 
 	/**
 	 *
-	 * @throws java.lang.Exception
 	 */
 	@Override
-	protected void initialize() throws Exception {
+	protected void initialize() {
 	}
 }

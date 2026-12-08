@@ -27,7 +27,7 @@ public class Cp extends ConsoleCommand {
 	 * @throws java.lang.Exception
 	 */
 	@Override
-	protected void initialize() throws Exception {}
+	protected void initialize() {}
 
 	/**
 	 *

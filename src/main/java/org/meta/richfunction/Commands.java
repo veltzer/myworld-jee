@@ -26,9 +26,10 @@ import org.meta.util.PackageScanner;
  */
 public class Commands {
 	/**
-	 * This is the thread pool that is used to run the commands
+	 * This is an auto complete class to help auto completing the function
+	 * names (not their parameters - that is the job of each individual function).
 	 */
-	ExecutorService es;
+	public AutoComplete ac;
 	/**
 	 * This is an id counter to assign sequential ids to the commands
 	 * executed.
@@ -39,10 +40,9 @@ public class Commands {
 	 */
 	protected LinkedHashMap<String,RichFunction> commands;
 	/**
-	 * This is an auto complete class to help auto completing the function
-	 * names (not their parameters - that is the job of each individual function).
+	 * This is the thread pool that is used to run the commands
 	 */
-	public AutoComplete ac;
+	ExecutorService es;
 
 	/**
 	 * A constructor for this class.

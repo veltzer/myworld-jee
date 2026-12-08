@@ -6,10 +6,6 @@ package org.meta.exceptions;
  */
 public class NoSuchValue extends RuntimeException {
 
-	@Override
-	public String toString() {
-		return super.toString()+", key is "+o;
-	}
 	/**
 	 * This is the object which is missing
 	 */
@@ -22,5 +18,9 @@ public class NoSuchValue extends RuntimeException {
 	public NoSuchValue(String s,Object o) {
 		super(s);
 		this.o=o;
+	}
+	@Override
+	public String toString() {
+		return super.toString()+", key is "+o;
 	}
 }

@@ -20,6 +20,13 @@ public class AutoCompleteResult {
 
 	/**
 	 *
+	 */
+	public AutoCompleteResult() {
+		list=new ArrayList<String>();
+	}
+
+	/**
+	 *
 	 * @return
 	 */
 	public List<String> getList() {
@@ -40,12 +47,5 @@ public class AutoCompleteResult {
 	 */
 	public void setPrefix(String prefix) {
 		this.prefix = prefix;
-	}
-
-	/**
-	 *
-	 */
-	public AutoCompleteResult() {
-		list=new ArrayList<String>();
 	}
 }

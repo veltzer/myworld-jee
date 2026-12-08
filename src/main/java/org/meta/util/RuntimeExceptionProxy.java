@@ -3,6 +3,7 @@ package org.meta.util;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
+import java.lang.reflect.InvocationTargetException;
 
 /**
  * This class wraps an objects, intercepts all calls to that object
@@ -26,7 +27,7 @@ public class RuntimeExceptionProxy implements InvocationHandler {
 	public Object invoke(Object proxy, Method method, Object[] args) {
 		try {
 			return method.invoke(obj, args);
-		} catch (Exception e) {
+		} catch (IllegalAccessException | InvocationTargetException e) {
 			throw new RuntimeException(e);
 		}
 	}

@@ -34,6 +34,8 @@ public abstract class Shell {
 
 	public abstract void process(String cmd, String[] args);
 
+	// A command that fails is reported; the shell goes on.
+	@SuppressWarnings("checkstyle:IllegalCatch")
 	public final void run() {
 
 		while (true) {

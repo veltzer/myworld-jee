@@ -7,15 +7,15 @@ import java.util.*;
  * @author Mark Veltzer
  */
 public abstract class ConsoleCommand {
-	private static final File DEF_FILE=new File(System.getProperty("user.home") + File.separator + "temp-sim.xml");
 	static File s_showFile;
-	private String m_help;
-	private String m_name;
-	private String m_shortDescription;
+	private static final File DEF_FILE=new File(System.getProperty("user.home") + File.separator + "temp-sim.xml");
 	/**
 	 *
 	 */
 	protected JConsole m_sim;
+	private String m_help;
+	private String m_name;
+	private String m_shortDescription;
 
 	/** Creates new ConsoleCommand
 	 * @param commandName
@@ -39,9 +39,9 @@ public abstract class ConsoleCommand {
 	* @param fn where to output the file (numbers are ok)
 	*/
 	protected final void fileForShow(InputStream in, String fn) {
-	File f=(((fn == null) || fn.equals(""))
+	File f=((fn == null) || fn.equals(""))
 						? DEF_FILE
-						: getFile(fn));
+						: getFile(fn);
 		boolean fout = "true".equals(System.getProperty("file.echo"));
 
 		try {
@@ -61,7 +61,7 @@ public abstract class ConsoleCommand {
 			Console.out.flush();
 			in.close();
 			s_showFile = f;
-		} catch (Exception exp) {
+		} catch (IOException exp) {
 			System.err.println("FAILED TO WRITE TO OUTPUT FILE " + f.getAbsolutePath());
 			exp.printStackTrace();
 		}
@@ -215,7 +215,7 @@ public abstract class ConsoleCommand {
 	 *
 	 * @throws java.lang.Exception
 	 */
-	protected abstract void initialize() throws Exception;
+	protected abstract void initialize();
 
 	/**
 	 *

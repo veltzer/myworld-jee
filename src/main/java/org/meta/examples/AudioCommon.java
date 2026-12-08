@@ -228,7 +228,7 @@ public class AudioCommon
 		{
 			if (DEBUG) { e.printStackTrace(); }
 		}
-		catch (Exception e)
+		catch (IllegalArgumentException | SecurityException e)
 		{
 			if (DEBUG) { e.printStackTrace(); }
 		}

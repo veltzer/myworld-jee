@@ -11,7 +11,7 @@ public class Config {
 
 	public static Configuration getConfig() {
 		if (config != null) {
-			return (config);
+			return config;
 		} else {
 			config = new DatabaseConfiguration(DataSource.getDataSource(),
 					table, col_key, col_val);
@@ -21,7 +21,7 @@ public class Config {
 			 * factory.getConfiguration(); } catch (ConfigurationException e) {
 			 * e.printStackTrace(); }
 			 */
-			return (config);
+			return config;
 		}
 	}
 

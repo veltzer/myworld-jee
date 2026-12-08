@@ -44,45 +44,6 @@ import org.meta.wrappers.java.util.concurrent.Semaphore;
  */
 public class Progress {
 
-	public int getUnits() {
-		return units;
-	}
-
-	public void setUnits(int units) {
-		this.units = units;
-	}
-
-	private int units;
-
-	public String getMessage() {
-		return message;
-	}
-
-	public void setMessage(String message) {
-		this.message = message;
-	}
-
-	private String message;
-
-	public boolean isUnitsKnown() {
-		return unitsKnown;
-	}
-
-	public void setUnitsKnown(boolean unitsKnown) {
-		this.unitsKnown = unitsKnown;
-	}
-
-	private int work;
-
-	public int getWork() {
-		return work;
-	}
-
-	public void setWork(int work) {
-		this.work = work;
-	}
-
-	private boolean unitsKnown;
 	/**
 	 *
 	 */
@@ -116,6 +77,14 @@ public class Progress {
 	 */
 	protected IProgressEventProcessor pep;
 
+	private int units;
+
+	private String message;
+
+	private int work;
+
+	private boolean unitsKnown;
+
 	/**
 	 *
 	 * @param c
@@ -123,6 +92,37 @@ public class Progress {
 	public Progress(IProgressEventProcessor ipep) {
 		super();
 		pep=ipep;
+	}
+	public int getUnits() {
+		return units;
+	}
+
+	public void setUnits(int units) {
+		this.units = units;
+	}
+
+	public String getMessage() {
+		return message;
+	}
+
+	public void setMessage(String message) {
+		this.message = message;
+	}
+
+	public boolean isUnitsKnown() {
+		return unitsKnown;
+	}
+
+	public void setUnitsKnown(boolean unitsKnown) {
+		this.unitsKnown = unitsKnown;
+	}
+
+	public int getWork() {
+		return work;
+	}
+
+	public void setWork(int work) {
+		this.work = work;
 	}
 
 	public void init(String iname, boolean icanPause, boolean icanCancel, boolean icanReport) {

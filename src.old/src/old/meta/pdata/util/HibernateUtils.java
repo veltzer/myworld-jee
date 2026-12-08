@@ -5,11 +5,14 @@ import org.hibernate.cfg.AnnotationConfiguration;
 
 public class HibernateUtils {
 
-	private static final SessionFactory sessionFactory;
+	private static final SessionFactory sessionFactory = build();
 
-	static {
+	// Whatever stops the session factory from being built is reported and
+	// fails the class initialization.
+	@SuppressWarnings("checkstyle:IllegalCatch")
+	private static SessionFactory build() {
 		try {
-			sessionFactory = new AnnotationConfiguration()
+			return new AnnotationConfiguration()
 					.buildSessionFactory();
 		} catch (Throwable ex) {
 			// Make sure you log the exception, as it might be swallowed

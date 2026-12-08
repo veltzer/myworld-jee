@@ -14,6 +14,12 @@ import com.sun.jna.Pointer;
  */
 public interface Jncurses extends Library {
 
+	static final char KEY_LF=10;
+	static final char KEY_ENTER=13;
+	static final char KEY_ESCAPE=27;
+	static final char KEY_BACKSPACE=127;
+	static final char KEY_TAB=9;
+
 /** Simple example of JNA interface mapping and usage. */
     // This is the standard, stable way of mapping, which supports extensive
     // customization and mapping of Java to native types.
@@ -44,10 +50,4 @@ public interface Jncurses extends Library {
 	void flash();
 
 	int curs_set(int visibility);
-
-	static final char KEY_LF=10;
-	static final char KEY_ENTER=13;
-	static final char KEY_ESCAPE=27;
-	static final char KEY_BACKSPACE=127;
-	static final char KEY_TAB=9;
 }

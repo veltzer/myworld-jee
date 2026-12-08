@@ -40,7 +40,7 @@ public class History extends ConsoleCommand {
 		if (args.length > 0) {
 			try {
 				histCount = Integer.parseInt(args[0]);
-			} catch (Exception e) {
+			} catch (NumberFormatException e) {
 				super.throwCmdFailed("argument not a number: " + args[0], e);
 			}
 		}
@@ -55,5 +55,5 @@ public class History extends ConsoleCommand {
 	 * @throws java.lang.Exception
 	 */
 	@Override
-	protected void initialize() throws Exception {}
+	protected void initialize() {}
 }

@@ -522,7 +522,7 @@ public class PlayAudio
 		{
 			if (DEBUG) e.printStackTrace();
 		}
-		catch (Exception e)
+		catch (IllegalArgumentException | SecurityException e)
 		{
 			if (DEBUG) e.printStackTrace();
 		}

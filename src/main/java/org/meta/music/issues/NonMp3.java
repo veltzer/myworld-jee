@@ -13,11 +13,6 @@ public class NonMp3 extends Base {
 	 *
 	 */
 	protected String mime;
-
-	@Override
-	public String toString() {
-		return super.toString()+","+mime;
-	}
 	/**
 	 *
 	 * @param ifile
@@ -27,6 +22,11 @@ public class NonMp3 extends Base {
 	public NonMp3(File ifile,int idepth,String imime) {
 		super(ifile,idepth);
 		mime=imime;
+	}
+
+	@Override
+	public String toString() {
+		return super.toString()+","+mime;
 	}
 	/**
 	 *

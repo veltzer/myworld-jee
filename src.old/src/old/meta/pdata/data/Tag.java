@@ -8,10 +8,14 @@ import org.hibernate.annotations.IndexColumn;
 
 @Entity
 public class Tag implements Serializable {
+	private Long id;
+
+	private String name;
+
+	private String remark;
+
 	public Tag() {
 	}
-
-	private Long id;
 
 	@Id
 	public Long getId() {
@@ -22,8 +26,6 @@ public class Tag implements Serializable {
 		this.id = id;
 	}
 
-	private String name;
-
 	@Column(unique = true, nullable = false)
 	@IndexColumn(name = "name_idx")
 	public String getName() {
@@ -33,8 +35,6 @@ public class Tag implements Serializable {
 	public void setName(String name) {
 		this.name = name;
 	}
-
-	private String remark;
 
 	public String getRemark() {
 		return remark;

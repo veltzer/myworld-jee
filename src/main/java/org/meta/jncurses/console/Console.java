@@ -105,6 +105,8 @@ public class Console implements IProgressEventProcessor {
 			in_cmd=true;
 		}
 	}
+	// A command that fails is reported at the prompt; the console goes on.
+	@SuppressWarnings("checkstyle:IllegalCatch")
 	public void main() {
 		int x;
 		boolean over=false;
@@ -201,6 +203,9 @@ public class Console implements IProgressEventProcessor {
 		// may be still printing to the screen...
 		cmds.shutdown(false,true);
 	}
+	// Whatever ends the console, the terminal is restored before it is
+	// reported.
+	@SuppressWarnings("checkstyle:IllegalCatch")
 	public static void main(String[] arg) {
 		boolean haveEx=false;
 		RuntimeException e=null;

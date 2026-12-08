@@ -83,7 +83,7 @@ public class TrieTree extends AutoComplete {
 		 * @return
 		 */
 		public boolean contains(char c) {
-			return (children.get(new Character(c)) != null);
+			return children.get(new Character(c)) != null;
 		}
 
 		@Override
@@ -97,7 +97,7 @@ public class TrieTree extends AutoComplete {
 				return false;
 			}
 			TrieNode that = (TrieNode) obj;
-			return (this.getNodeValue() == that.getNodeValue());
+			return this.getNodeValue() == that.getNodeValue();
 		}
 
 		@Override
@@ -141,7 +141,7 @@ public class TrieTree extends AutoComplete {
 	@Override
 	public boolean matchPrefix(String prefix) {
 		TrieNode matchedNode = matchPrefixRecursive(rootNode, prefix);
-		return (matchedNode != null);
+		return matchedNode != null;
 	}
 	private TrieNode matchPrefixRecursive(TrieNode node, String prefix) {
 		if (StringUtils.isBlank(prefix)) {

@@ -21,6 +21,7 @@ import jcurses.system.InputChar;
 public final class Readline {
 	static final int KEY_ENTER = 10;
 	static final int KEY_ESC = 27;
+	private static Readline instance = null;
 	private int xpos;
 	private int ypos;
 	private int width;
@@ -28,18 +29,6 @@ public final class Readline {
 	private short background = jcurses.system.CharColor.BLACK;
 	private short foreground = jcurses.system.CharColor.WHITE;
 	private CharColor mycolor = new CharColor(background, foreground);
-	private static Readline instance = null;
-
-	public int getHeight() {
-		return height;
-	}
-
-	public static synchronized Readline getInstance() {
-		if (instance == null) {
-			instance = new Readline();
-		}
-		return instance;
-	}
 
 	private Readline() {
 		jcurses.system.Toolkit.init();
@@ -51,6 +40,17 @@ public final class Readline {
 				jcurses.system.Toolkit.shutdown();
 			}
 		});
+	}
+
+	public int getHeight() {
+		return height;
+	}
+
+	public static synchronized Readline getInstance() {
+		if (instance == null) {
+			instance = new Readline();
+		}
+		return instance;
 	}
 
 	public void clear() {

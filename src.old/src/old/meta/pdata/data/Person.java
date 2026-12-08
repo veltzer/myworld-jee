@@ -8,10 +8,26 @@ import javax.persistence.Temporal;
 
 @Entity
 public class Person implements Serializable {
+	private Long id;
+
+	private String honorific;
+
+	private String firstname;
+
+	private String surname;
+
+	private String initials;
+
+	private Date birthDate;
+
+	private boolean dead;
+
+	private Date deathDate;
+
+	private String remark;
+
 	public Person() {
 	}
-
-	private Long id;
 
 	@Id
 	public Long getId() {
@@ -22,8 +38,6 @@ public class Person implements Serializable {
 		this.id = id;
 	}
 
-	private String honorific;
-
 	public String getHonorific() {
 		return honorific;
 	}
@@ -31,8 +45,6 @@ public class Person implements Serializable {
 	public void setHonorific(String honorific) {
 		this.honorific = honorific;
 	}
-
-	private String firstname;
 
 	public String getFirstname() {
 		return firstname;
@@ -42,8 +54,6 @@ public class Person implements Serializable {
 		this.firstname = firstname;
 	}
 
-	private String surname;
-
 	public String getSurname() {
 		return surname;
 	}
@@ -52,8 +62,6 @@ public class Person implements Serializable {
 		this.surname = surname;
 	}
 
-	private String initials;
-
 	public String getInitials() {
 		return initials;
 	}
@@ -61,8 +69,6 @@ public class Person implements Serializable {
 	public void setInitials(String initials) {
 		this.initials = initials;
 	}
-
-	private Date birthDate;
 
     @Temporal(javax.persistence.TemporalType.DATE)
 	public Date getBirthDate() {
@@ -73,8 +79,6 @@ public class Person implements Serializable {
 		this.birthDate = birthDate;
 	}
 
-	private boolean dead;
-
 	public boolean getDead() {
 		return dead;
 	}
@@ -82,8 +86,6 @@ public class Person implements Serializable {
 	public void setDead(boolean dead) {
 		this.dead = dead;
 	}
-
-	private Date deathDate;
 
     @Temporal(javax.persistence.TemporalType.DATE)
 	public Date getDeathDate() {
@@ -93,8 +95,6 @@ public class Person implements Serializable {
 	public void setDeathDate(Date deathDate) {
 		this.deathDate = deathDate;
 	}
-
-	private String remark;
 
 	public String getRemark() {
 		return remark;

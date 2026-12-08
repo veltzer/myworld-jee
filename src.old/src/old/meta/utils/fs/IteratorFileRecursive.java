@@ -27,6 +27,22 @@ public class IteratorFileRecursive extends IteratorMultiple<File> {
 	 * Maximum depth to return results at
 	 */
 	int maxdepth=Integer.MAX_VALUE;
+
+	/**
+	 * Basic constructor. Supply a collection of files to boot.
+	 * @param c The collection of files
+	 */
+	public IteratorFileRecursive(File f) {
+		super();
+		Stack<File> s=new Stack<File>();
+		s.add(f);
+		Iterator<File> it=s.iterator();
+		add(it);
+	}
+
+	public IteratorFileRecursive(String s) {
+		this(new File(s));
+	}
 	/**
 	 * Add a file name to the iterator
 	 * @param str The file name to be added
@@ -44,22 +60,6 @@ public class IteratorFileRecursive extends IteratorMultiple<File> {
 		List<File> lf=Arrays.asList(files);
 		Iterator ilf=lf.iterator();
 		addFirst(ilf);
-	}
-
-	/**
-	 * Basic constructor. Supply a collection of files to boot.
-	 * @param c The collection of files
-	 */
-	public IteratorFileRecursive(File f) {
-		super();
-		Stack<File> s=new Stack<File>();
-		s.add(f);
-		Iterator<File> it=s.iterator();
-		add(it);
-	}
-
-	public IteratorFileRecursive(String s) {
-		this(new File(s));
 	}
 
 	private void doRecurse(File f) {

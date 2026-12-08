@@ -15,6 +15,10 @@ import java.util.Iterator;
  */
 public class IteratorWithFilter<E> implements Iterator<E>, Iterable<E> {
 
+	/*
+	 * Private element stored from call to hasNext
+	 */
+	E element;
 	/**
 	 * The iterator this iterator masks
 	 */
@@ -23,10 +27,6 @@ public class IteratorWithFilter<E> implements Iterator<E>, Iterable<E> {
 	 * The filter that will be used
 	 */
 	private IFilter<E> filter;
-	/*
-	 * Private element stored from call to hasNext
-	 */
-	E element;
 	/**
 	 * construct this iterator
 	 * @param i iterator to use

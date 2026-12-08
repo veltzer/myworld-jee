@@ -44,7 +44,7 @@ public class Jndi {
 		if (ds == null) {
 			setup();
 		}
-		return (ds);
+		return ds;
 	}
 
 	public static void main(String[] args) {

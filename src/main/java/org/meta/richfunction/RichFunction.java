@@ -40,6 +40,16 @@ public abstract class RichFunction {
 
 	/**
 	 *
+	 */
+	public RichFunction() {
+		opts=new LinkedHashMap<String, Option>();
+		params=Factory.createAutoComplete();
+		names=new ArrayList<String>();
+		addName(getClass().getCanonicalName());
+	}
+
+	/**
+	 *
 	 * @return
 	 */
 	public String getDescription() {
@@ -68,16 +78,6 @@ public abstract class RichFunction {
 	 */
 	public void addName(String name) {
 		names.add(name);
-	}
-
-	/**
-	 *
-	 */
-	public RichFunction() {
-		opts=new LinkedHashMap<String, Option>();
-		params=Factory.createAutoComplete();
-		names=new ArrayList<String>();
-		addName(getClass().getCanonicalName());
 	}
 	/**
 	 *

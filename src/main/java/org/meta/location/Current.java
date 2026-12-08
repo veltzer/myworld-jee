@@ -6,7 +6,16 @@ package org.meta.location;
  */
 public final class Current {
 
+	private static Current instance=null;
+
 	protected double longitude;
+
+	protected double latitude;
+
+	private Current() {
+		latitude=32.087772;
+		longitude=34.851379;
+	}
 
 	/**
 	 * Get the value of longitude
@@ -26,8 +35,6 @@ public final class Current {
 		this.longitude = longitude;
 	}
 
-	protected double latitude;
-
 	/**
 	 * Get the value of latitude
 	 *
@@ -46,17 +53,10 @@ public final class Current {
 		this.latitude = latitude;
 	}
 
-	private static Current instance=null;
-
 	public static Current getInstance() {
 		if(instance==null) {
 			instance=new Current();
 		}
 		return instance;
-	}
-
-	private Current() {
-		latitude=32.087772;
-		longitude=34.851379;
 	}
 }

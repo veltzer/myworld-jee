@@ -21,11 +21,11 @@ import org.meta.util.Utils;
  * @author mark
  */
 public final class IssueHandler {
+	private static IssueHandler theInstance=null;
 	private Set<IIssue> set;
 	private IssueHandler() {
 		set=new LinkedHashSet<IIssue>();
 	}
-	private static IssueHandler theInstance=null;
 	/**
 	 * TODO: this synchronized thing is no good.
 	 * @return
@@ -55,6 +55,9 @@ public final class IssueHandler {
 	 *
 	 * @param p
 	 */
+	// An issue that fails to be fixed is reported; the others are still
+	// handled.
+	@SuppressWarnings("checkstyle:IllegalCatch")
 	public void handleAll(Progress p) {
 		p.startl("fixing problems", set.size());
 		List<IIssue> doneList=new ArrayList<IIssue>();

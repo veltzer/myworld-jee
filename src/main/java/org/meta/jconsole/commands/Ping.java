@@ -4,6 +4,7 @@ import java.net.InetAddress;
 import org.meta.jconsole.CommandFailedException;
 import org.meta.jconsole.Console;
 import org.meta.jconsole.ConsoleCommand;
+import java.net.UnknownHostException;
 
 /**
  * @author nzjuneja
@@ -38,7 +39,7 @@ public class Ping extends ConsoleCommand {
 			} else {
 				ad = InetAddress.getByName(null);
 			}
-		} catch (Exception ex) {
+		} catch (UnknownHostException ex) {
 			throw new CommandFailedException("Unable to ping " + args[0], ex);
 		}
 
