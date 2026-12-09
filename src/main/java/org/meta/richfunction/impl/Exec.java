@@ -34,11 +34,9 @@ public class Exec extends RichFunction {
 			if(d.isDirectory()) {
 				File[] files=d.listFiles();
 				for(File f:files) {
-					if(f.canExecute()) {
-						String name=f.getName();
-						if(!execmap.containsKey(name)) {
-							execmap.put("exec:"+name, f.getPath());
-						}
+					String name=f.getName();
+					if(f.canExecute() && !execmap.containsKey(name)) {
+						execmap.put("exec:"+name, f.getPath());
 					}
 				}
 			}

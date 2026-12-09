@@ -71,16 +71,12 @@ public class Rmdir extends ConsoleCommand {
 			for (int i = 0; i < dirItem.length; i++) {
 				File tmpFile = new File(absPath, dirItem[i]);
 
-				if (tmpFile.isFile()) {
-					if (!tmpFile.delete()) {
-						super.throwCmdFailed("rmdir failed. Unable to remove " + tmpFile.getName());
-					}
-				} else {
+				if (!tmpFile.isFile()) {
 					removeContent(tmpFile);
+				}
 
-					if (!tmpFile.delete()) {
-						super.throwCmdFailed("rmdir failed. Unable to remove " + tmpFile.getName());
-					}
+				if (!tmpFile.delete()) {
+					super.throwCmdFailed("rmdir failed. Unable to remove " + tmpFile.getName());
 				}
 			}
 		}

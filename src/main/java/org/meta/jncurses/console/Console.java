@@ -105,6 +105,16 @@ public class Console implements IProgressEventProcessor {
 			inCmd=true;
 		}
 	}
+	protected String suggestionText(List<String> suggestions) {
+		if(suggestions.size()>=20) {
+			return "Too many options...\n";
+		}
+		String text="";
+		for(String sug:suggestions) {
+			text+=sug+"\n";
+		}
+		return text;
+	}
 	// A command that fails is reported at the prompt; the console goes on.
 	@SuppressWarnings("checkstyle:IllegalCatch")
 	public void main() {
@@ -118,11 +128,11 @@ public class Console implements IProgressEventProcessor {
 				show("\n\r");
 				String[] args;
 				String line;
+				if(inCmd && cmd.length()==0) {
+					append(prompt);
+					continue;
+				}
 				if(inCmd) {
-					if(cmd.length()==0) {
-						append(prompt);
-						continue;
-					}
 					line=cmd.toString();
 					history.add(cmd.toString());
 				} else {
@@ -177,14 +187,7 @@ public class Console implements IProgressEventProcessor {
 				}
 				// if there is more than 1 suggestion then show them
 				if(suggestions.size()>1) {
-					String print="\n";
-					if(suggestions.size()<20) {
-						for(String sug:suggestions) {
-							print+=sug+"\n";
-						}
-					} else {
-						print+="Too many options...\n";
-					}
+					String print="\n"+suggestionText(suggestions);
 					cmd.setLength(0);
 					cmd.append(acr.prefix);
 					print+=prompt;

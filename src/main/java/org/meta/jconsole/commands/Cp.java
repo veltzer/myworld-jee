@@ -114,17 +114,8 @@ public class Cp extends ConsoleCommand {
 			return filterImpl(new File(n).getName());
 		}
 			private boolean filterImpl(String fileName) {
-				if (mask.indexOf("*") != -1) {
-					if (mask.startsWith("*")) {
-						String val = mask.substring(1, mask.length());
-
-						if (fileName.endsWith(val)) {
-							return true;
-						}
-					}
-				}
-
-				return false;
+				return mask.indexOf("*") != -1 && mask.startsWith("*")
+						&& fileName.endsWith(mask.substring(1, mask.length()));
 			}
 		});
 	}

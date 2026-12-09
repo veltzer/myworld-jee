@@ -226,23 +226,7 @@ public class TextArea extends JTextArea implements MouseListener, KeyListener, F
 			append(print);
 		}
 		if(e.getKeyCode()==KeyEvent.VK_UP) {
-			if(!history.isEmpty()) {
-				if(inCmd && cmd.length()>0) {
-					history.add(cmd);
-					erase(cmd.length());
-					inCmd=false;
-				}
-				if(inCmd) {
-					histIndex=history.getLastIndex();
-				} else {
-					if(histIndex==0) {
-						return;
-					}
-					histIndex--;
-				}
-				inCmd=false;
-				append(history.get(histIndex));
-			}
+			historyUp();
 			return;
 		}
 		if(e.getKeyCode()==KeyEvent.VK_DOWN) {
@@ -263,6 +247,27 @@ public class TextArea extends JTextArea implements MouseListener, KeyListener, F
 		}
 		// don't do anything - we don't know how to handle that character...
 		//System.out.println("keyPressed "+e.getKeyCode()+" "+KeyEvent.getKeyText(keycode));
+	}
+
+	private void historyUp() {
+		if(history.isEmpty()) {
+			return;
+		}
+		if(inCmd && cmd.length()>0) {
+			history.add(cmd);
+			erase(cmd.length());
+			inCmd=false;
+		}
+		if(inCmd) {
+			histIndex=history.getLastIndex();
+		} else {
+			if(histIndex==0) {
+				return;
+			}
+			histIndex--;
+		}
+		inCmd=false;
+		append(history.get(histIndex));
 	}
 
 	@Override
